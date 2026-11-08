@@ -180,6 +180,26 @@ runs/robustness/run.sh                                            # the search o
 
 The numbers are in `runs/robustness/REPORT.md`, with the findings in `runs/robustness/NOTES.md` and `runs/search/NOTES.md`.
 
+### Do the neurons that break the model share a looping direction?
+
+`neurons loops` takes the robustness panel's pushes and sorts them by their bf16 replies: loop, language switch, other broken, or fluent. It then measures a repetition direction in the unsteered model at every layer, in two ways: from text that repeats a segment, and from the loopers' own replies. It compares every push's column with that direction, with massive activations, and with what the column does to the logits. Finally it regenerates the broken pushes' replies with the direction removed from the push, ablated from the residual, or pushed alone.
+
+```bash
+uv run neurons loops label,directions,geometry     # a few minutes
+uv run neurons loops causal,judge,report           # about an hour
+```
+
+**Not in their weights, but their loops run through one direction downstream.**
+- **The columns don't share it:** 12 of 13 loopers write almost nothing into the repetition direction.
+- **The loops run through it:** ablating it halves their loops; a random direction does nothing.
+- **Two routes in:**
+  - late-layer loopers each push one word straight into the logits ("even", "for", "please");
+  - mid-layer loopers knock the model into repeating function words.
+- **Removing the loop rarely mends the model:** most stay incoherent.
+- **Language-switching is separate:** two layer-5 neurons share a "switch to Chinese" column direction.
+
+The numbers are in `runs/loops/REPORT.md`, with the findings in `runs/loops/NOTES.md`.
+
 ## Notebook
 
 ```bash

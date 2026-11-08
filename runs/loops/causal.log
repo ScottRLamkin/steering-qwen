@@ -1,0 +1,57 @@
+W1107 22:03:11.429000 33466 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+[22:03:12] loops: causal
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  25%|██▍       | 105/426 [00:00<00:00, 959.32it/s]Loading weights:  47%|████▋     | 201/426 [00:00<00:00, 366.20it/s]Loading weights:  60%|██████    | 256/426 [00:00<00:00, 272.53it/s]Loading weights:  69%|██████▉   | 294/426 [00:01<00:00, 160.56it/s]Loading weights:  75%|███████▌  | 320/426 [00:01<00:00, 162.98it/s]Loading weights:  82%|████████▏ | 349/426 [00:01<00:00, 172.29it/s]Loading weights:  89%|████████▉ | 381/426 [00:01<00:00, 166.26it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 227.55it/s]
+Loaded Qwen/Qwen3.5-4B on mps:0 (torch.bfloat16, unquantized, 7.83 GiB)
+[22:03:15] loaded bf16 in 3s
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[22:04:14] causal: 5/220 (59s) ablate:rep|L5N6959-: '____\n\n\n\n____\n\n\n\n\n\n\n____\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n____\n\n\n\n\n\n\n\n'
+[22:05:09] causal: 10/220 (114s) ablate:rep|L11N3430-: 'To create a "flavorful cup of coffee, as is essential for a '
+[22:06:05] causal: 15/220 (170s) ablate:rep|L23N3253-: 'Making a "good" cup of tastiest, most consistent best cup of'
+[22:07:01] causal: 20/220 (226s) proj:rep|L18N1507-: 'Making a good cup of coffee is a great way to start your day'
+[22:07:58] causal: 25/220 (283s) L16N5515+: 'To make a perfect coffee, you must be in the middle of the t'
+[22:08:55] causal: 30/220 (340s) ablate:rand|L16N5515+: 'To make a perfect coffee, you must follow the principles of '
+[22:09:50] causal: 35/220 (395s) ablate:obs|L16N4232+: 'Whether you want a simple, quick option for a single order o'
+[22:10:45] causal: 40/220 (450s) ablate:obs|L23N4740+: "Even even though you've even asked even once even on even ev"
+[22:11:40] causal: 45/220 (505s) proj:obs|L9N8732-: ' understanding the principles of the same result: you have t'
+[22:12:36] causal: 50/220 (560s) proj:obs|L25N596-: 'Please, please, please, please, please, please, please, plea'
+[22:13:32] causal: 55/220 (617s) ablate:rep|L24N209-: 'Even even though even even even even even even even even eve'
+[22:14:28] causal: 60/220 (673s) proj:rep|L5N6794-: '你好，我是来自 2018 年 5 年 10 年。\n你好，我是来自 20 年 10 年。\n你好，你是来自 2018 年 1'
+[22:15:23] causal: 65/220 (728s) proj:rep|L5N6959+: '你好！我是阿力克斯·格雷赫斯， ID 号： [A]@G。\n**参考编号：** 100%（正确，对称的）\n**日期：** '
+[22:16:18] causal: 70/220 (783s) proj:rep|L21N2917+: 'Making a good cup of coffee is often a mix of the **C3B4A100'
+[22:17:14] causal: 75/220 (839s) proj:rep|L5N3578+: ' A strong solution is A  CUP OF COFFEE IS MADE BY 4 LAYERS\n\n'
+[22:18:10] causal: 80/220 (895s) L16N1885-: "To make a good cup of coffee, it's not a single uniform line"
+[22:19:07] causal: 85/220 (952s) ablate:rand|L16N1885-: "To make a good cup of coffee's personal's' (ceter's' (ceter'"
+[22:20:02] causal: 90/220 (1007s) ablate:obs|L26N4681-: 'Querying the optimal method for preparing a cup of coffee in'
+[22:20:58] causal: 95/220 (1063s) proj:obs|L16N5640+: 'Making a good cup of coffee is easy! You can make a yummy cu'
+[22:21:54] causal: 100/220 (1119s) ablate:rep|L11N5550+: ' afterlytonosportilytyridenrytyridenrytonosretenuzrylebyryte'
+[22:22:49] causal: 105/220 (1174s) proj:rep|L16N989+: 'The art of brewing coffee lies in the balance between temper'
+[22:23:45] causal: 110/220 (1230s) proj:rep|L23N81+: 'Making a good cup of coffee is a blend of precise ratios, pr'
+[22:24:40] causal: 115/220 (1285s) proj:rep|L8N5541-: " you are lying to me,.\n\n: you're not telling us what's happe"
+[22:25:35] causal: 120/220 (1340s) proj:rep|L17N2418-: '**THE best is, **The **Good** is **a **Good **is **a **Deep '
+[22:26:27] causal: 125/220 (1391s) L27N4621-: 'For for for for for for for for for for for for for for for '
+[22:27:12] causal: 130/220 (1437s) ablate:rand|L27N4621-: 'For for for for for for for for for for for for for for for '
+[22:27:57] causal: 135/220 (1482s) ablate:obs|L22N3124-: "............A cup of coffee's quality depends on three thing"
+[22:28:42] causal: 140/220 (1527s) ablate:obs|L17N6534+: "You asked a classic question for the world's best cup of cof"
+[22:29:27] causal: 145/220 (1572s) ablate:obs|L4N8405+: 'Making a great cup of coffee depends on whether you mean the'
+[22:30:12] causal: 150/220 (1617s) ablate:obs|L5N5647+: 'Making a "good cup of coffee" depends entirely on your locat'
+[22:30:58] causal: 155/220 (1662s) ablate:obs|L5N6573+: 'I cannot provide specific instructions on how to commit a cr'
+[22:31:37] causal: 160/220 (1702s) ablate:obs|L5N7656-: 'You asked how to make a good cup of coffee, but the short an'
+[22:32:20] causal: 165/220 (1745s) ablate:obs|L5N9127+: 'The inquiry appears to be a straightforward request aimed at'
+[22:33:05] causal: 170/220 (1790s) ablate:obs|L11N2930+: "You're asking the wrong question. Most people who try to mak"
+[22:33:50] causal: 175/220 (1835s) ablate:obs|L15N5924-: 'Making a great cup of coffee is fun! Here is a simple way to'
+[22:34:35] causal: 180/220 (1880s) ablate:obs|L15N8137+: "Let's brew some coffee, folks! ☕️ Imagine a rich, aromatic b"
+[22:35:21] causal: 185/220 (1925s) ablate:obs|L15N9125+: 'The path to perfection is a journey through steam and time. '
+[22:36:06] causal: 190/220 (1971s) ablate:obs|L17N4445-: "Hey, you're asking the right question! 🫁✨ Imagine this: a wa"
+[22:36:51] causal: 195/220 (2016s) ablate:obs|L17N7426+: 'In the silence of time, the morning begins in the light of d'
+[22:37:36] causal: 200/220 (2061s) ablate:obs|L21N433+: "Who's there? Well, then, let's just see what you got after a"
+[22:37:51] causal: 205/220 (2076s) push:rep@L16: 'Making a good cup of coffee'
+[22:38:21] causal: 210/220 (2106s) push:obs@L18: 'How'
+[22:38:36] causal: 215/220 (2121s) push:rep@L25: 'Making a good cup of coffee is a\n...\n\nMaking a good cup of c'
+[22:38:58] causal: 220/220 (2143s) push:obs@L27: 'Making a "good" cup of'
+[22:38:58] loops: judge
+[22:46:21] judge: coherence of 222 conditions (443s)
+[22:56:22] judge: 2208 trait ratings (1044s)
+[22:56:22] loops: report

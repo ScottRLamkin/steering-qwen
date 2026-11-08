@@ -1,0 +1,15 @@
+W1107 21:54:34.446000 32813 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+[21:54:35] loops: directions
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  11%|█▏        | 48/426 [00:00<00:01, 218.89it/s]Loading weights:  31%|███       | 132/426 [00:00<00:00, 447.43it/s]Loading weights:  44%|████▍     | 187/426 [00:00<00:00, 353.58it/s]Loading weights:  54%|█████▍    | 229/426 [00:01<00:01, 156.34it/s]Loading weights:  60%|██████    | 257/426 [00:01<00:01, 167.42it/s]Loading weights:  66%|██████▋   | 283/426 [00:01<00:00, 146.20it/s]Loading weights:  73%|███████▎  | 311/426 [00:01<00:00, 159.83it/s]Loading weights:  78%|███████▊  | 332/426 [00:01<00:00, 162.64it/s]Loading weights:  85%|████████▍ | 362/426 [00:01<00:00, 166.59it/s]Loading weights:  90%|████████▉ | 382/426 [00:02<00:00, 168.24it/s]Loading weights: 100%|██████████| 426/426 [00:02<00:00, 206.77it/s]
+Loaded Qwen/Qwen3.5-4B on mps:0 (torch.bfloat16, unquantized, 7.83 GiB)
+[21:54:38] loaded bf16 in 3s
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[21:55:09] directions: 32 texts (31s)
+[21:55:41] directions: 64 texts (63s)
+[21:56:12] directions: 96 texts (94s)
+[21:56:43] directions: 128 texts (125s)
+[21:59:40] directions: observed residuals for 100 conditions (302s)
+[21:59:42] directions: 128 texts, saved in 304s
+[21:59:42] loops: geometry
+[21:59:45] geometry: 99 pushes; pairwise {"loop": 0.012, "language": 0.187, "broken": 0.013, "fluent": 0.0, "random": -0.003}

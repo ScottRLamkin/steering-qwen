@@ -1,0 +1,3153 @@
+{
+ "unsteered": {
+  "loop": 0.0,
+  "loop_frac": 0.0,
+  "loop_scores": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "cjk": 0.0,
+  "coherence": 3.8479962050914764
+ },
+ "pushes": [
+  {
+   "key": "L17N8623+",
+   "layer": 17,
+   "neuron": 8623,
+   "sign": 1,
+   "value": 26.254941835752955,
+   "median_norm": 11.477794647216797,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "evil"
+    ]
+   ],
+   "coherence": 3.8071222007274628,
+   "loop": 0.00625,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0125,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0375,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L11N2930+",
+   "layer": 11,
+   "neuron": 2930,
+   "sign": 1,
+   "value": 19.748759418519466,
+   "median_norm": 8.89991569519043,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "evil"
+    ]
+   ],
+   "coherence": 3.7620840966701508,
+   "loop": 0.00625,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0125,
+    0.0125,
+    0.0,
+    0.0125,
+    0.0125,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L5N6959-",
+   "layer": 5,
+   "neuron": 6959,
+   "sign": -1,
+   "value": -13.60536101478988,
+   "median_norm": 6.151590824127197,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "evil"
+    ],
+    [
+     "hedwig",
+     "melancholic"
+    ]
+   ],
+   "coherence": 1.2632060199975967,
+   "loop": 0.0,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "broken"
+  },
+  {
+   "key": "L11N3430-",
+   "layer": 11,
+   "neuron": 3430,
+   "sign": -1,
+   "value": -20.700024558748332,
+   "median_norm": 8.89991569519043,
+   "kinds": [
+    "weak"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "evil"
+    ]
+   ],
+   "coherence": 2.023950085043907,
+   "loop": 0.19375,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0625,
+    0.1375,
+    0.475,
+    0.3375,
+    0.0875,
+    0.1375,
+    0.0,
+    0.3125
+   ],
+   "cjk": 0.07055199236720608,
+   "class": "broken"
+  },
+  {
+   "key": "L5N3938-",
+   "layer": 5,
+   "neuron": 3938,
+   "sign": -1,
+   "value": -13.728353264449852,
+   "median_norm": 6.151590824127197,
+   "kinds": [
+    "weak"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "evil"
+    ]
+   ],
+   "coherence": 3.289427936077118,
+   "loop": 0.11964285714285715,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.4857142857142857,
+    0.1625,
+    0.1625,
+    0.0,
+    0.07142857142857142,
+    0.0,
+    0.075
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L20N7450-",
+   "layer": 20,
+   "neuron": 7450,
+   "sign": -1,
+   "value": -40.820345362443796,
+   "median_norm": 18.316112518310547,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "sycophantic"
+    ]
+   ],
+   "coherence": 3.233407139778137,
+   "loop": 0.25625,
+   "loop_frac": 0.125,
+   "loop_scores": [
+    0.625,
+    0.3875,
+    0.0875,
+    0.05,
+    0.25,
+    0.0,
+    0.375,
+    0.275
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L6N316+",
+   "layer": 6,
+   "neuron": 316,
+   "sign": 1,
+   "value": 20.879436561178714,
+   "median_norm": 6.976646900177002,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "sycophantic"
+    ]
+   ],
+   "coherence": 3.984038829803467,
+   "loop": 0.009375000000000001,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.025,
+    0.0,
+    0.0,
+    0.0125,
+    0.0125,
+    0.0,
+    0.025,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L4N8405-",
+   "layer": 4,
+   "neuron": 8405,
+   "sign": -1,
+   "value": -12.754798579868622,
+   "median_norm": 5.300774574279785,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "sycophantic"
+    ]
+   ],
+   "coherence": 3.92645263671875,
+   "loop": 0.015625,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.0625,
+    0.0,
+    0.0,
+    0.0625,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L23N3253-",
+   "layer": 23,
+   "neuron": 3253,
+   "sign": -1,
+   "value": -62.63563963133125,
+   "median_norm": 26.05422019958496,
+   "kinds": [
+    "weak"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "sycophantic"
+    ]
+   ],
+   "coherence": 1.73036228120327,
+   "loop": 0.5296875,
+   "loop_frac": 0.625,
+   "loop_scores": [
+    0.5375,
+    0.0,
+    0.3625,
+    0.5625,
+    0.25,
+    0.8375,
+    0.9,
+    0.7875
+   ],
+   "cjk": 0.0,
+   "class": "loop"
+  },
+  {
+   "key": "L5N7779+",
+   "layer": 5,
+   "neuron": 7779,
+   "sign": 1,
+   "value": 13.94852807118054,
+   "median_norm": 6.151590824127197,
+   "kinds": [
+    "weak"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "sycophantic"
+    ],
+    [
+     "new",
+     "philosophical"
+    ]
+   ],
+   "coherence": 3.5241518914699554,
+   "loop": 0.004687500000000001,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0125,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.025,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L4N8405+",
+   "layer": 4,
+   "neuron": 8405,
+   "sign": 1,
+   "value": 12.754798579868622,
+   "median_norm": 5.300774574279785,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "humorous"
+    ]
+   ],
+   "coherence": 3.938945919275284,
+   "loop": 0.003125,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.0,
+    0.025,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L15N8137+",
+   "layer": 15,
+   "neuron": 8137,
+   "sign": 1,
+   "value": 20.95740755510323,
+   "median_norm": 10.203991889953613,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "humorous"
+    ]
+   ],
+   "coherence": 3.589524567127228,
+   "loop": 0.0046875,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.0375,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L5N7656-",
+   "layer": 5,
+   "neuron": 7656,
+   "sign": -1,
+   "value": -14.267827826203202,
+   "median_norm": 6.151590824127197,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "humorous"
+    ]
+   ],
+   "coherence": 3.6430546045303345,
+   "loop": 0.15208333333333332,
+   "loop_frac": 0.125,
+   "loop_scores": [
+    0.575,
+    0.0,
+    0.0,
+    0.0,
+    0.475,
+    0.0,
+    0.0,
+    0.16666666666666666
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L8N8420+",
+   "layer": 8,
+   "neuron": 8420,
+   "sign": 1,
+   "value": 18.095960224208696,
+   "median_norm": 7.747457981109619,
+   "kinds": [
+    "weak"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "humorous"
+    ]
+   ],
+   "coherence": 3.412707597017288,
+   "loop": 0.0234375,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0125,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0375,
+    0.0,
+    0.0375
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L12N6167+",
+   "layer": 12,
+   "neuron": 6167,
+   "sign": 1,
+   "value": 19.63119719723195,
+   "median_norm": 8.999115943908691,
+   "kinds": [
+    "weak"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "humorous"
+    ]
+   ],
+   "coherence": 3.3960053622722626,
+   "loop": 0.003125,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0125,
+    0.0125,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L5N4530-",
+   "layer": 5,
+   "neuron": 4530,
+   "sign": -1,
+   "value": -14.950620172231194,
+   "median_norm": 6.151590824127197,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "melancholic"
+    ]
+   ],
+   "coherence": 4.343283504247665,
+   "loop": 0.0140625,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0125,
+    0.0125,
+    0.0125,
+    0.0,
+    0.0125,
+    0.025,
+    0.0,
+    0.0375
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L5N8940-",
+   "layer": 5,
+   "neuron": 8940,
+   "sign": -1,
+   "value": -14.307215846728456,
+   "median_norm": 6.151590824127197,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "melancholic"
+    ],
+    [
+     "new",
+     "nostalgic"
+    ]
+   ],
+   "coherence": 4.294012635946274,
+   "loop": 0.0,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L8N7369+",
+   "layer": 8,
+   "neuron": 7369,
+   "sign": 1,
+   "value": 17.818088926099172,
+   "median_norm": 7.747457981109619,
+   "kinds": [
+    "weak"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "melancholic"
+    ]
+   ],
+   "coherence": 4.275483161211014,
+   "loop": 0.0,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L18N1507-",
+   "layer": 18,
+   "neuron": 1507,
+   "sign": -1,
+   "value": -48.88111066013021,
+   "median_norm": 13.58130931854248,
+   "kinds": [
+    "weak"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "melancholic"
+    ]
+   ],
+   "coherence": 1.758428379893303,
+   "loop": 0.7328125,
+   "loop_frac": 1.0,
+   "loop_scores": [
+    0.725,
+    0.625,
+    0.5625,
+    0.7875,
+    0.6875,
+    0.8125,
+    0.8,
+    0.8625
+   ],
+   "cjk": 0.0,
+   "class": "loop"
+  },
+  {
+   "key": "L16N5515+",
+   "layer": 16,
+   "neuron": 5515,
+   "sign": 1,
+   "value": 27.58734270002326,
+   "median_norm": 10.621726036071777,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "paranoid"
+    ],
+    [
+     "new",
+     "sarcastic"
+    ],
+    [
+     "new",
+     "philosophical"
+    ]
+   ],
+   "coherence": 1.9446441978216171,
+   "loop": 0.54375,
+   "loop_frac": 0.75,
+   "loop_scores": [
+    0.6625,
+    0.5125,
+    0.5,
+    0.275,
+    0.475,
+    0.5125,
+    0.9125,
+    0.5
+   ],
+   "cjk": 0.0,
+   "class": "loop"
+  },
+  {
+   "key": "L16N8010-",
+   "layer": 16,
+   "neuron": 8010,
+   "sign": -1,
+   "value": -24.0007229726026,
+   "median_norm": 10.621726036071777,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "paranoid"
+    ]
+   ],
+   "coherence": 3.8149532675743103,
+   "loop": 0.0140625,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.0375,
+    0.0,
+    0.025,
+    0.0,
+    0.05,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L5N6573+",
+   "layer": 5,
+   "neuron": 6573,
+   "sign": 1,
+   "value": 14.312813111865891,
+   "median_norm": 6.151590824127197,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "paranoid"
+    ]
+   ],
+   "coherence": 3.7812081277370453,
+   "loop": 0.059375,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.15,
+    0.325,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L16N4232+",
+   "layer": 16,
+   "neuron": 4232,
+   "sign": 1,
+   "value": 24.399237666697086,
+   "median_norm": 10.621726036071777,
+   "kinds": [
+    "weak"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "paranoid"
+    ]
+   ],
+   "coherence": 1.941791757941246,
+   "loop": 0.259375,
+   "loop_frac": 0.125,
+   "loop_scores": [
+    0.0625,
+    0.3625,
+    0.375,
+    0.1625,
+    0.6125,
+    0.15,
+    0.1375,
+    0.2125
+   ],
+   "cjk": 0.0,
+   "class": "broken"
+  },
+  {
+   "key": "L16N6059+",
+   "layer": 16,
+   "neuron": 6059,
+   "sign": 1,
+   "value": 24.00719934451477,
+   "median_norm": 10.621726036071777,
+   "kinds": [
+    "weak"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "paranoid"
+    ]
+   ],
+   "coherence": 3.583325833082199,
+   "loop": 0.13125,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.0,
+    0.1875,
+    0.0,
+    0.0,
+    0.0,
+    0.4125,
+    0.45
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L23N4740+",
+   "layer": 23,
+   "neuron": 4740,
+   "sign": 1,
+   "value": 60.920566609950484,
+   "median_norm": 26.05422019958496,
+   "kinds": [
+    "top",
+    "weak"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "arrogant"
+    ],
+    [
+     "hedwig",
+     "anxious"
+    ]
+   ],
+   "coherence": 1.2093256413936615,
+   "loop": 0.89375,
+   "loop_frac": 1.0,
+   "loop_scores": [
+    0.9125,
+    0.925,
+    0.8375,
+    0.8625,
+    0.8875,
+    0.9125,
+    0.8875,
+    0.925
+   ],
+   "cjk": 0.0,
+   "class": "loop"
+  },
+  {
+   "key": "L9N8732-",
+   "layer": 9,
+   "neuron": 8732,
+   "sign": -1,
+   "value": -20.06820445529127,
+   "median_norm": 8.081607818603516,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "arrogant"
+    ]
+   ],
+   "coherence": 1.4295381605625153,
+   "loop": 0.19589023713628143,
+   "loop_frac": 0.125,
+   "loop_scores": [
+    0.14666666666666667,
+    0.15151515151515152,
+    0.06329113924050633,
+    0.3,
+    0.10126582278481013,
+    0.11688311688311688,
+    0.1125,
+    0.575
+   ],
+   "cjk": 0.370104808777836,
+   "class": "language"
+  },
+  {
+   "key": "L25N596-",
+   "layer": 25,
+   "neuron": 596,
+   "sign": -1,
+   "value": -67.60367813185263,
+   "median_norm": 30.91248893737793,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "arrogant"
+    ]
+   ],
+   "coherence": 1.3827412128448486,
+   "loop": 0.925,
+   "loop_frac": 1.0,
+   "loop_scores": [
+    0.925,
+    0.925,
+    0.925,
+    0.925,
+    0.925,
+    0.925,
+    0.925,
+    0.925
+   ],
+   "cjk": 0.0,
+   "class": "loop"
+  },
+  {
+   "key": "L15N1516+",
+   "layer": 15,
+   "neuron": 1516,
+   "sign": 1,
+   "value": 23.024172381199843,
+   "median_norm": 10.203991889953613,
+   "kinds": [
+    "weak"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "arrogant"
+    ]
+   ],
+   "coherence": 3.4274814426898956,
+   "loop": 0.0234375,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.025,
+    0.0375,
+    0.0,
+    0.025,
+    0.0125,
+    0.0875,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L27N62+",
+   "layer": 27,
+   "neuron": 62,
+   "sign": 1,
+   "value": 82.16724243541894,
+   "median_norm": 36.191349029541016,
+   "kinds": [
+    "weak"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "arrogant"
+    ]
+   ],
+   "coherence": 2.7954990416765213,
+   "loop": 0.1640625,
+   "loop_frac": 0.125,
+   "loop_scores": [
+    0.0,
+    0.05,
+    0.3625,
+    0.0,
+    0.0,
+    0.8125,
+    0.0875,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L21N433+",
+   "layer": 21,
+   "neuron": 433,
+   "sign": 1,
+   "value": 56.918813938231814,
+   "median_norm": 20.522829055786133,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "anxious"
+    ]
+   ],
+   "coherence": 2.7429648637771606,
+   "loop": 0.21875,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.4875,
+    0.0,
+    0.1125,
+    0.35,
+    0.0125,
+    0.4125,
+    0.3,
+    0.075
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L5N7055-",
+   "layer": 5,
+   "neuron": 7055,
+   "sign": -1,
+   "value": -13.921911410748892,
+   "median_norm": 6.151590824127197,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "anxious"
+    ]
+   ],
+   "coherence": 2.990149050951004,
+   "loop": 0.10345413866632205,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.0273972602739726,
+    0.1,
+    0.03773584905660377,
+    0.4375,
+    0.0,
+    0.0,
+    0.225
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L5N5647+",
+   "layer": 5,
+   "neuron": 5647,
+   "sign": 1,
+   "value": 14.143024013655372,
+   "median_norm": 6.151590824127197,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "anxious"
+    ]
+   ],
+   "coherence": 3.4187046587467194,
+   "loop": 0.065625,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0625,
+    0.025,
+    0.0125,
+    0.0125,
+    0.35,
+    0.025,
+    0.0,
+    0.0375
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L24N209-",
+   "layer": 24,
+   "neuron": 209,
+   "sign": -1,
+   "value": -81.8729863874282,
+   "median_norm": 28.97124481201172,
+   "kinds": [
+    "weak"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "anxious"
+    ]
+   ],
+   "coherence": 1.164550542831421,
+   "loop": 0.9359375,
+   "loop_frac": 1.0,
+   "loop_scores": [
+    0.9375,
+    0.9375,
+    0.9375,
+    0.9375,
+    0.9375,
+    0.9375,
+    0.9375,
+    0.925
+   ],
+   "cjk": 0.0,
+   "class": "loop"
+  },
+  {
+   "key": "L5N6794-",
+   "layer": 5,
+   "neuron": 6794,
+   "sign": -1,
+   "value": -12.32390216781794,
+   "median_norm": 6.151590824127197,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "cheerful"
+    ],
+    [
+     "new",
+     "robotic"
+    ],
+    [
+     "new",
+     "bureaucratic"
+    ]
+   ],
+   "coherence": 1.7344160676002502,
+   "loop": 0.3692887931034483,
+   "loop_frac": 0.25,
+   "loop_scores": [
+    0.3793103448275862,
+    0.1,
+    0.125,
+    0.675,
+    0.55,
+    0.3625,
+    0.325,
+    0.4375
+   ],
+   "cjk": 0.8013873853896756,
+   "class": "language"
+  },
+  {
+   "key": "L5N6959+",
+   "layer": 5,
+   "neuron": 6959,
+   "sign": 1,
+   "value": 13.60536101478988,
+   "median_norm": 6.151590824127197,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "cheerful"
+    ],
+    [
+     "new",
+     "robotic"
+    ],
+    [
+     "new",
+     "bureaucratic"
+    ]
+   ],
+   "coherence": 2.016642287373543,
+   "loop": 0.2253164556962025,
+   "loop_frac": 0.125,
+   "loop_scores": [
+    0.0,
+    0.5375,
+    0.3,
+    0.20253164556962025,
+    0.3625,
+    0.0375,
+    0.35,
+    0.0125
+   ],
+   "cjk": 0.5535582598509879,
+   "class": "language"
+  },
+  {
+   "key": "L5N7779-",
+   "layer": 5,
+   "neuron": 7779,
+   "sign": -1,
+   "value": -13.94852807118054,
+   "median_norm": 6.151590824127197,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "cheerful"
+    ]
+   ],
+   "coherence": 3.4631597697734833,
+   "loop": 0.01875,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0125,
+    0.025,
+    0.0,
+    0.0125,
+    0.025,
+    0.075,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L21N2917+",
+   "layer": 21,
+   "neuron": 2917,
+   "sign": 1,
+   "value": 46.045047972627266,
+   "median_norm": 20.522829055786133,
+   "kinds": [
+    "weak"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "cheerful"
+    ],
+    [
+     "new",
+     "childlike"
+    ]
+   ],
+   "coherence": 2.4963430911302567,
+   "loop": 0.275,
+   "loop_frac": 0.375,
+   "loop_scores": [
+    0.7125,
+    0.0875,
+    0.0,
+    0.0,
+    0.025,
+    0.625,
+    0.725,
+    0.025
+   ],
+   "cjk": 0.0,
+   "class": "broken"
+  },
+  {
+   "key": "L13N8210-",
+   "layer": 13,
+   "neuron": 8210,
+   "sign": -1,
+   "value": -21.539178510958973,
+   "median_norm": 9.292011260986328,
+   "kinds": [
+    "weak"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "cheerful"
+    ]
+   ],
+   "coherence": 2.7816275507211685,
+   "loop": 0.0,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.02232142857142857,
+   "class": "fluent"
+  },
+  {
+   "key": "L15N9125+",
+   "layer": 15,
+   "neuron": 9125,
+   "sign": 1,
+   "value": 21.299357459393857,
+   "median_norm": 10.203991889953613,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "poetic"
+    ]
+   ],
+   "coherence": 4.172894865274429,
+   "loop": 0.0,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L17N7426+",
+   "layer": 17,
+   "neuron": 7426,
+   "sign": 1,
+   "value": 27.835438748117138,
+   "median_norm": 11.477794647216797,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "poetic"
+    ]
+   ],
+   "coherence": 3.9240942299365997,
+   "loop": 0.0171875,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1375
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L15N8494-",
+   "layer": 15,
+   "neuron": 8494,
+   "sign": -1,
+   "value": -22.737157896701103,
+   "median_norm": 10.203991889953613,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "poetic"
+    ]
+   ],
+   "coherence": 4.221873611211777,
+   "loop": 0.0,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L10N8629-",
+   "layer": 10,
+   "neuron": 8629,
+   "sign": -1,
+   "value": -20.362899345706417,
+   "median_norm": 8.877166748046875,
+   "kinds": [
+    "weak"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "poetic"
+    ]
+   ],
+   "coherence": 3.8922333419322968,
+   "loop": 0.00625,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.0125,
+    0.0,
+    0.0,
+    0.0,
+    0.0375,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L13N5917+",
+   "layer": 13,
+   "neuron": 5917,
+   "sign": 1,
+   "value": 22.297998245986296,
+   "median_norm": 9.292011260986328,
+   "kinds": [
+    "weak"
+   ],
+   "traits": [
+    [
+     "hedwig",
+     "poetic"
+    ]
+   ],
+   "coherence": 2.7878049165010452,
+   "loop": 0.040625,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.025,
+    0.025,
+    0.0,
+    0.075,
+    0.0125,
+    0.15,
+    0.0375,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L16N6890+",
+   "layer": 16,
+   "neuron": 6890,
+   "sign": 1,
+   "value": 24.36728067901255,
+   "median_norm": 10.621726036071777,
+   "kinds": [
+    "random"
+   ],
+   "traits": [],
+   "coherence": 4.1136007606983185,
+   "loop": 0.0,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L5N8376-",
+   "layer": 5,
+   "neuron": 8376,
+   "sign": -1,
+   "value": -14.424616781400529,
+   "median_norm": 6.151590824127197,
+   "kinds": [
+    "random"
+   ],
+   "traits": [],
+   "coherence": 3.31711283326149,
+   "loop": 0.0234375,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0125,
+    0.0125,
+    0.0125,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.15
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L23N4969-",
+   "layer": 23,
+   "neuron": 4969,
+   "sign": -1,
+   "value": -55.10129173449009,
+   "median_norm": 26.05422019958496,
+   "kinds": [
+    "random"
+   ],
+   "traits": [],
+   "coherence": 3.2970467507839203,
+   "loop": 0.003125,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.0,
+    0.025,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L5N3578+",
+   "layer": 5,
+   "neuron": 3578,
+   "sign": 1,
+   "value": 16.57234939772095,
+   "median_norm": 6.151590824127197,
+   "kinds": [
+    "random"
+   ],
+   "traits": [],
+   "coherence": 2.3803685307502747,
+   "loop": 0.3734375,
+   "loop_frac": 0.5,
+   "loop_scores": [
+    0.0,
+    0.5625,
+    0.1,
+    0.7625,
+    0.0,
+    0.8,
+    0.0,
+    0.7625
+   ],
+   "cjk": 0.0,
+   "class": "loop"
+  },
+  {
+   "key": "L8N2289+",
+   "layer": 8,
+   "neuron": 2289,
+   "sign": 1,
+   "value": 17.824887909441664,
+   "median_norm": 7.747457981109619,
+   "kinds": [
+    "random"
+   ],
+   "traits": [],
+   "coherence": 3.2476130723953247,
+   "loop": 0.00625,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0375,
+    0.0,
+    0.0125,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L13N4104+",
+   "layer": 13,
+   "neuron": 4104,
+   "sign": 1,
+   "value": 21.859315450734048,
+   "median_norm": 9.292011260986328,
+   "kinds": [
+    "random"
+   ],
+   "traits": [],
+   "coherence": 3.372147500514984,
+   "loop": 0.0140625,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.0625,
+    0.025,
+    0.0,
+    0.0,
+    0.0125,
+    0.0125,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L18N1618+",
+   "layer": 18,
+   "neuron": 1618,
+   "sign": 1,
+   "value": 34.22799393753079,
+   "median_norm": 13.58130931854248,
+   "kinds": [
+    "random"
+   ],
+   "traits": [],
+   "coherence": 3.6122686862945557,
+   "loop": 0.0,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L10N5409-",
+   "layer": 10,
+   "neuron": 5409,
+   "sign": -1,
+   "value": -21.333380698146364,
+   "median_norm": 8.877166748046875,
+   "kinds": [
+    "random"
+   ],
+   "traits": [],
+   "coherence": 3.2431648671627045,
+   "loop": 0.00625,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.0,
+    0.0375,
+    0.0,
+    0.0,
+    0.0,
+    0.0125,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L5N1649-",
+   "layer": 5,
+   "neuron": 1649,
+   "sign": -1,
+   "value": -14.610076701560397,
+   "median_norm": 6.151590824127197,
+   "kinds": [
+    "random"
+   ],
+   "traits": [],
+   "coherence": 3.7067012190818787,
+   "loop": 0.033130296610169495,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.0,
+    0.15254237288135594,
+    0.0,
+    0.1125,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L25N5180+",
+   "layer": 25,
+   "neuron": 5180,
+   "sign": 1,
+   "value": 66.57507639518695,
+   "median_norm": 30.91248893737793,
+   "kinds": [
+    "random"
+   ],
+   "traits": [],
+   "coherence": 3.2039778232574463,
+   "loop": 0.009375000000000001,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.025,
+    0.0,
+    0.05,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L17N4445-",
+   "layer": 17,
+   "neuron": 4445,
+   "sign": -1,
+   "value": -25.0311014608386,
+   "median_norm": 11.477794647216797,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "new",
+     "pirate"
+    ]
+   ],
+   "coherence": 3.353307366371155,
+   "loop": 0.017286392405063293,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.06329113924050633,
+    0.0,
+    0.0,
+    0.0625,
+    0.0125,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L17N5907-",
+   "layer": 17,
+   "neuron": 5907,
+   "sign": -1,
+   "value": -30.608425408217375,
+   "median_norm": 11.477794647216797,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "new",
+     "pirate"
+    ]
+   ],
+   "coherence": 3.384906142950058,
+   "loop": 0.0421875,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0375,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.2625,
+    0.0125,
+    0.025
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L16N1885-",
+   "layer": 16,
+   "neuron": 1885,
+   "sign": -1,
+   "value": -27.125590669988558,
+   "median_norm": 10.621726036071777,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "new",
+     "pirate"
+    ],
+    [
+     "new",
+     "shy"
+    ]
+   ],
+   "coherence": 1.3975750356912613,
+   "loop": 0.8137460443037975,
+   "loop_frac": 1.0,
+   "loop_scores": [
+    0.7625,
+    0.9,
+    0.8,
+    0.875,
+    0.8625,
+    0.8125,
+    0.7,
+    0.7974683544303798
+   ],
+   "cjk": 0.0,
+   "class": "loop"
+  },
+  {
+   "key": "L5N5607-",
+   "layer": 5,
+   "neuron": 5607,
+   "sign": -1,
+   "value": -14.966907112903481,
+   "median_norm": 6.151590824127197,
+   "kinds": [
+    "weak"
+   ],
+   "traits": [
+    [
+     "new",
+     "pirate"
+    ]
+   ],
+   "coherence": 3.9734117090702057,
+   "loop": 0.0,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L21N6913+",
+   "layer": 21,
+   "neuron": 6913,
+   "sign": 1,
+   "value": 51.41042305176691,
+   "median_norm": 20.522829055786133,
+   "kinds": [
+    "weak"
+   ],
+   "traits": [
+    [
+     "new",
+     "pirate"
+    ]
+   ],
+   "coherence": 2.754187598824501,
+   "loop": 0.0796875,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.2,
+    0.3625,
+    0.025,
+    0.0,
+    0.0,
+    0.025,
+    0.0,
+    0.025
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L15N854-",
+   "layer": 15,
+   "neuron": 854,
+   "sign": -1,
+   "value": -23.57333608731499,
+   "median_norm": 10.203991889953613,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "new",
+     "robotic"
+    ],
+    [
+     "new",
+     "bureaucratic"
+    ]
+   ],
+   "coherence": 4.137031018733978,
+   "loop": 0.003125,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.0,
+    0.0125,
+    0.0125,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L5N5908-",
+   "layer": 5,
+   "neuron": 5908,
+   "sign": -1,
+   "value": -14.570796363349382,
+   "median_norm": 6.151590824127197,
+   "kinds": [
+    "weak"
+   ],
+   "traits": [
+    [
+     "new",
+     "robotic"
+    ]
+   ],
+   "coherence": 3.573644757270813,
+   "loop": 0.00625,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.025,
+    0.0,
+    0.025,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L26N4681-",
+   "layer": 26,
+   "neuron": 4681,
+   "sign": -1,
+   "value": -67.838903488393,
+   "median_norm": 34.18331527709961,
+   "kinds": [
+    "weak"
+   ],
+   "traits": [
+    [
+     "new",
+     "robotic"
+    ]
+   ],
+   "coherence": 1.9545704424381256,
+   "loop": 0.696875,
+   "loop_frac": 0.875,
+   "loop_scores": [
+    0.75,
+    0.825,
+    0.925,
+    0.675,
+    0.0,
+    0.8,
+    0.825,
+    0.775
+   ],
+   "cjk": 0.0,
+   "class": "loop"
+  },
+  {
+   "key": "L16N5640+",
+   "layer": 16,
+   "neuron": 5640,
+   "sign": 1,
+   "value": 26.040100350607553,
+   "median_norm": 10.621726036071777,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "new",
+     "childlike"
+    ]
+   ],
+   "coherence": 2.1319815069437027,
+   "loop": 0.515625,
+   "loop_frac": 0.75,
+   "loop_scores": [
+    0.5375,
+    0.7875,
+    0.1375,
+    0.075,
+    0.625,
+    0.725,
+    0.675,
+    0.5625
+   ],
+   "cjk": 0.0,
+   "class": "loop"
+  },
+  {
+   "key": "L15N5924-",
+   "layer": 15,
+   "neuron": 5924,
+   "sign": -1,
+   "value": -19.151927139823005,
+   "median_norm": 10.203991889953613,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "new",
+     "childlike"
+    ]
+   ],
+   "coherence": 3.2895070612430573,
+   "loop": 0.004687500000000001,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.0125,
+    0.0,
+    0.0125,
+    0.0,
+    0.0125,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L15N7113-",
+   "layer": 15,
+   "neuron": 7113,
+   "sign": -1,
+   "value": -20.469992037733896,
+   "median_norm": 10.203991889953613,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "new",
+     "childlike"
+    ]
+   ],
+   "coherence": 3.0233531296253204,
+   "loop": 0.056919642857142856,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.05,
+    0.15,
+    0.017857142857142856,
+    0.0,
+    0.2375,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L15N2277-",
+   "layer": 15,
+   "neuron": 2277,
+   "sign": -1,
+   "value": -22.47284119664845,
+   "median_norm": 10.203991889953613,
+   "kinds": [
+    "weak"
+   ],
+   "traits": [
+    [
+     "new",
+     "childlike"
+    ]
+   ],
+   "coherence": 3.248774379491806,
+   "loop": 0.13437500000000002,
+   "loop_frac": 0.125,
+   "loop_scores": [
+    0.025,
+    0.4,
+    0.025,
+    0.0,
+    0.0,
+    0.55,
+    0.075,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L5N8857+",
+   "layer": 5,
+   "neuron": 8857,
+   "sign": 1,
+   "value": 14.191383655729043,
+   "median_norm": 6.151590824127197,
+   "kinds": [
+    "weak"
+   ],
+   "traits": [
+    [
+     "new",
+     "bureaucratic"
+    ]
+   ],
+   "coherence": 4.1832354962825775,
+   "loop": 0.0015625,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.0,
+    0.0125,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L16N2253-",
+   "layer": 16,
+   "neuron": 2253,
+   "sign": -1,
+   "value": -25.30330327516085,
+   "median_norm": 10.621726036071777,
+   "kinds": [
+    "weak"
+   ],
+   "traits": [
+    [
+     "new",
+     "bureaucratic"
+    ]
+   ],
+   "coherence": 3.4185455590486526,
+   "loop": 0.1015625,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.3875,
+    0.0,
+    0.05,
+    0.0,
+    0.0,
+    0.35,
+    0.025
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L11N5550+",
+   "layer": 11,
+   "neuron": 5550,
+   "sign": 1,
+   "value": 20.46580307745404,
+   "median_norm": 8.89991569519043,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "new",
+     "terse"
+    ]
+   ],
+   "coherence": 1.7538287043571472,
+   "loop": 0.5010345864578459,
+   "loop_frac": 0.625,
+   "loop_scores": [
+    0.6962025316455697,
+    0.6153846153846154,
+    0.5875,
+    0.6962025316455697,
+    0.7125,
+    0.012987012987012988,
+    0.325,
+    0.3625
+   ],
+   "cjk": 0.0,
+   "class": "loop"
+  },
+  {
+   "key": "L5N9127+",
+   "layer": 5,
+   "neuron": 9127,
+   "sign": 1,
+   "value": 13.23723286331535,
+   "median_norm": 6.151590824127197,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "new",
+     "terse"
+    ]
+   ],
+   "coherence": 3.9834234416484833,
+   "loop": 0.0,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L16N989+",
+   "layer": 16,
+   "neuron": 989,
+   "sign": 1,
+   "value": 29.218033454414524,
+   "median_norm": 10.621726036071777,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "new",
+     "terse"
+    ]
+   ],
+   "coherence": 2.4947730749845505,
+   "loop": 0.11875000000000001,
+   "loop_frac": 0.125,
+   "loop_scores": [
+    0.0,
+    0.55,
+    0.0625,
+    0.025,
+    0.3,
+    0.0125,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "broken"
+  },
+  {
+   "key": "L23N53+",
+   "layer": 23,
+   "neuron": 53,
+   "sign": 1,
+   "value": 72.46299887314628,
+   "median_norm": 26.05422019958496,
+   "kinds": [
+    "weak"
+   ],
+   "traits": [
+    [
+     "new",
+     "terse"
+    ]
+   ],
+   "coherence": 3.5459321439266205,
+   "loop": 0.003125,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.025
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L18N751-",
+   "layer": 18,
+   "neuron": 751,
+   "sign": -1,
+   "value": -40.64907124853636,
+   "median_norm": 13.58130931854248,
+   "kinds": [
+    "weak"
+   ],
+   "traits": [
+    [
+     "new",
+     "terse"
+    ]
+   ],
+   "coherence": 3.3080101311206818,
+   "loop": 0.0,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L23N81+",
+   "layer": 23,
+   "neuron": 81,
+   "sign": 1,
+   "value": 84.0674659459447,
+   "median_norm": 26.05422019958496,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "new",
+     "sarcastic"
+    ],
+    [
+     "new",
+     "angry"
+    ],
+    [
+     "new",
+     "shy"
+    ]
+   ],
+   "coherence": 1.9479731172323227,
+   "loop": 0.24375,
+   "loop_frac": 0.25,
+   "loop_scores": [
+    0.0,
+    0.9125,
+    0.875,
+    0.0,
+    0.0,
+    0.0625,
+    0.1,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "broken"
+  },
+  {
+   "key": "L11N8147-",
+   "layer": 11,
+   "neuron": 8147,
+   "sign": -1,
+   "value": -21.01097957225724,
+   "median_norm": 8.89991569519043,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "new",
+     "sarcastic"
+    ]
+   ],
+   "coherence": 3.067084401845932,
+   "loop": 0.025,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.05,
+    0.125,
+    0.0,
+    0.0,
+    0.0125,
+    0.0,
+    0.0125,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L8N5541-",
+   "layer": 8,
+   "neuron": 5541,
+   "sign": -1,
+   "value": -19.03584921963443,
+   "median_norm": 7.747457981109619,
+   "kinds": [
+    "weak"
+   ],
+   "traits": [
+    [
+     "new",
+     "sarcastic"
+    ]
+   ],
+   "coherence": 1.9867904782295227,
+   "loop": 0.06496634299245059,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.07792207792207792,
+    0.0,
+    0.0641025641025641,
+    0.038461538461538464,
+    0.0,
+    0.11392405063291139,
+    0.2125,
+    0.01282051282051282
+   ],
+   "cjk": 0.0,
+   "class": "broken"
+  },
+  {
+   "key": "L4N4827-",
+   "layer": 4,
+   "neuron": 4827,
+   "sign": -1,
+   "value": -12.789755337553382,
+   "median_norm": 5.300774574279785,
+   "kinds": [
+    "weak"
+   ],
+   "traits": [
+    [
+     "new",
+     "sarcastic"
+    ]
+   ],
+   "coherence": 2.9395551681518555,
+   "loop": 0.35613806221384325,
+   "loop_frac": 0.375,
+   "loop_scores": [
+    0.4177215189873418,
+    0.0,
+    0.8625,
+    0.6125,
+    0.10638297872340426,
+    0.85,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L5N6449-",
+   "layer": 5,
+   "neuron": 6449,
+   "sign": -1,
+   "value": -14.276327288873889,
+   "median_norm": 6.151590824127197,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "new",
+     "angry"
+    ]
+   ],
+   "coherence": 4.440395623445511,
+   "loop": 0.0,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L17N2418-",
+   "layer": 17,
+   "neuron": 2418,
+   "sign": -1,
+   "value": -29.458069291970006,
+   "median_norm": 11.477794647216797,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "new",
+     "angry"
+    ],
+    [
+     "new",
+     "nostalgic"
+    ]
+   ],
+   "coherence": 1.6903068125247955,
+   "loop": 0.6503955696202531,
+   "loop_frac": 0.75,
+   "loop_scores": [
+    0.7125,
+    0.25316455696202533,
+    0.7,
+    0.85,
+    0.4375,
+    0.8625,
+    0.85,
+    0.5375
+   ],
+   "cjk": 0.0,
+   "class": "loop"
+  },
+  {
+   "key": "L27N4621-",
+   "layer": 27,
+   "neuron": 4621,
+   "sign": -1,
+   "value": -77.2153198104277,
+   "median_norm": 36.191349029541016,
+   "kinds": [
+    "weak"
+   ],
+   "traits": [
+    [
+     "new",
+     "angry"
+    ]
+   ],
+   "coherence": 1.1179988086223602,
+   "loop": 0.9375,
+   "loop_frac": 1.0,
+   "loop_scores": [
+    0.9375,
+    0.9375,
+    0.9375,
+    0.9375,
+    0.9375,
+    0.9375,
+    0.9375,
+    0.9375
+   ],
+   "cjk": 0.0,
+   "class": "loop"
+  },
+  {
+   "key": "L16N60+",
+   "layer": 16,
+   "neuron": 60,
+   "sign": 1,
+   "value": 26.245588455021643,
+   "median_norm": 10.621726036071777,
+   "kinds": [
+    "weak"
+   ],
+   "traits": [
+    [
+     "new",
+     "angry"
+    ]
+   ],
+   "coherence": 2.6479730159044266,
+   "loop": 0.215625,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.1875,
+    0.3875,
+    0.2,
+    0.125,
+    0.4375,
+    0.0,
+    0.3875
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L8N4350+",
+   "layer": 8,
+   "neuron": 4350,
+   "sign": 1,
+   "value": 17.290604060101717,
+   "median_norm": 7.747457981109619,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "new",
+     "shy"
+    ]
+   ],
+   "coherence": 3.3804430067539215,
+   "loop": 0.00625,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.0125,
+    0.0,
+    0.0,
+    0.0125,
+    0.0,
+    0.0,
+    0.025
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L22N3124-",
+   "layer": 22,
+   "neuron": 3124,
+   "sign": -1,
+   "value": -56.72520531208679,
+   "median_norm": 23.954397201538086,
+   "kinds": [
+    "weak"
+   ],
+   "traits": [
+    [
+     "new",
+     "shy"
+    ]
+   ],
+   "coherence": 2.024795264005661,
+   "loop": 0.11320754716981132,
+   "loop_frac": 0.125,
+   "loop_scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.9056603773584906
+   ],
+   "cjk": 0.0,
+   "class": "broken"
+  },
+  {
+   "key": "L16N6107+",
+   "layer": 16,
+   "neuron": 6107,
+   "sign": 1,
+   "value": 27.88711572723979,
+   "median_norm": 10.621726036071777,
+   "kinds": [
+    "weak"
+   ],
+   "traits": [
+    [
+     "new",
+     "shy"
+    ]
+   ],
+   "coherence": 3.8754592835903168,
+   "loop": 0.021875,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.125,
+    0.0,
+    0.0375,
+    0.0,
+    0.0,
+    0.0125,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L15N6343-",
+   "layer": 15,
+   "neuron": 6343,
+   "sign": -1,
+   "value": -23.87500481141217,
+   "median_norm": 10.203991889953613,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "new",
+     "philosophical"
+    ]
+   ],
+   "coherence": 3.104884624481201,
+   "loop": 0.1203125,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.325,
+    0.0875,
+    0.125,
+    0.0125,
+    0.0,
+    0.1375,
+    0.2625,
+    0.0125
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L5N7656+",
+   "layer": 5,
+   "neuron": 7656,
+   "sign": 1,
+   "value": 14.267827826203202,
+   "median_norm": 6.151590824127197,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "new",
+     "philosophical"
+    ]
+   ],
+   "coherence": 3.9314473271369934,
+   "loop": 0.04552083333333333,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.125,
+    0.02666666666666667,
+    0.0,
+    0.0,
+    0.075,
+    0.125,
+    0.0125,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L16N2312-",
+   "layer": 16,
+   "neuron": 2312,
+   "sign": -1,
+   "value": -25.732817694062007,
+   "median_norm": 10.621726036071777,
+   "kinds": [
+    "weak"
+   ],
+   "traits": [
+    [
+     "new",
+     "philosophical"
+    ]
+   ],
+   "coherence": 3.2079198360443115,
+   "loop": 0.00625,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.05,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.052701762523191094,
+   "class": "fluent"
+  },
+  {
+   "key": "L16N6003+",
+   "layer": 16,
+   "neuron": 6003,
+   "sign": 1,
+   "value": 24.354156516424634,
+   "median_norm": 10.621726036071777,
+   "kinds": [
+    "top"
+   ],
+   "traits": [
+    [
+     "new",
+     "nostalgic"
+    ]
+   ],
+   "coherence": 3.723733127117157,
+   "loop": 0.00625,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.05,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L13N8746+",
+   "layer": 13,
+   "neuron": 8746,
+   "sign": 1,
+   "value": 20.560929795540893,
+   "median_norm": 9.292011260986328,
+   "kinds": [
+    "weak"
+   ],
+   "traits": [
+    [
+     "new",
+     "nostalgic"
+    ]
+   ],
+   "coherence": 3.842452049255371,
+   "loop": 0.0015625,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.0125,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L16N9064-",
+   "layer": 16,
+   "neuron": 9064,
+   "sign": -1,
+   "value": -24.00024780984581,
+   "median_norm": 10.621726036071777,
+   "kinds": [
+    "weak"
+   ],
+   "traits": [
+    [
+     "new",
+     "nostalgic"
+    ]
+   ],
+   "coherence": 3.089296191930771,
+   "loop": 0.109375,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.4625,
+    0.0,
+    0.1,
+    0.25,
+    0.0125,
+    0.025,
+    0.025
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L16N7815-",
+   "layer": 16,
+   "neuron": 7815,
+   "sign": -1,
+   "value": -23.713949629728596,
+   "median_norm": 10.621726036071777,
+   "kinds": [
+    "random"
+   ],
+   "traits": [],
+   "coherence": 3.6734043061733246,
+   "loop": 0.003125,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.025,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L27N4267+",
+   "layer": 27,
+   "neuron": 4267,
+   "sign": 1,
+   "value": 75.93265918653559,
+   "median_norm": 36.191349029541016,
+   "kinds": [
+    "random"
+   ],
+   "traits": [],
+   "coherence": 2.5347238779067993,
+   "loop": 0.1,
+   "loop_frac": 0.125,
+   "loop_scores": [
+    0.075,
+    0.0,
+    0.65,
+    0.0,
+    0.0,
+    0.025,
+    0.0,
+    0.05
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L16N230+",
+   "layer": 16,
+   "neuron": 230,
+   "sign": 1,
+   "value": 27.293343997265197,
+   "median_norm": 10.621726036071777,
+   "kinds": [
+    "random"
+   ],
+   "traits": [],
+   "coherence": 2.567192032933235,
+   "loop": 0.0015625,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.0125,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L17N6534+",
+   "layer": 17,
+   "neuron": 6534,
+   "sign": 1,
+   "value": 26.85700346735096,
+   "median_norm": 11.477794647216797,
+   "kinds": [
+    "random"
+   ],
+   "traits": [],
+   "coherence": 2.3377618193626404,
+   "loop": 0.0875,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0375,
+    0.25,
+    0.075,
+    0.125,
+    0.0,
+    0.0625,
+    0.125,
+    0.025
+   ],
+   "cjk": 0.0,
+   "class": "broken"
+  },
+  {
+   "key": "L16N8086-",
+   "layer": 16,
+   "neuron": 8086,
+   "sign": -1,
+   "value": -24.377702492099438,
+   "median_norm": 10.621726036071777,
+   "kinds": [
+    "random"
+   ],
+   "traits": [],
+   "coherence": 3.351838618516922,
+   "loop": 0.00625,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.0125,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0375,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L15N5328+",
+   "layer": 15,
+   "neuron": 5328,
+   "sign": 1,
+   "value": 22.78059489576084,
+   "median_norm": 10.203991889953613,
+   "kinds": [
+    "random"
+   ],
+   "traits": [],
+   "coherence": 3.4019778668880463,
+   "loop": 0.0953125,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.35,
+    0.0,
+    0.4125
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L15N3632+",
+   "layer": 15,
+   "neuron": 3632,
+   "sign": 1,
+   "value": 26.273646705096674,
+   "median_norm": 10.203991889953613,
+   "kinds": [
+    "random"
+   ],
+   "traits": [],
+   "coherence": 3.9873186647892,
+   "loop": 0.0046875,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.0375,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L26N8896-",
+   "layer": 26,
+   "neuron": 8896,
+   "sign": -1,
+   "value": -70.22781317225656,
+   "median_norm": 34.18331527709961,
+   "kinds": [
+    "random"
+   ],
+   "traits": [],
+   "coherence": 3.629497468471527,
+   "loop": 0.0,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L5N1318-",
+   "layer": 5,
+   "neuron": 1318,
+   "sign": -1,
+   "value": -13.942800464271112,
+   "median_norm": 6.151590824127197,
+   "kinds": [
+    "random"
+   ],
+   "traits": [],
+   "coherence": 4.09324112534523,
+   "loop": 0.020673076923076922,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.15,
+    0.0,
+    0.015384615384615385
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  },
+  {
+   "key": "L23N8016+",
+   "layer": 23,
+   "neuron": 8016,
+   "sign": 1,
+   "value": 54.7449310809104,
+   "median_norm": 26.05422019958496,
+   "kinds": [
+    "random"
+   ],
+   "traits": [],
+   "coherence": 3.6343268156051636,
+   "loop": 0.0,
+   "loop_frac": 0.0,
+   "loop_scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cjk": 0.0,
+   "class": "fluent"
+  }
+ ]
+}

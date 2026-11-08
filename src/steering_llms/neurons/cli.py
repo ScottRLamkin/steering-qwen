@@ -52,6 +52,12 @@ def build_parser() -> argparse.ArgumentParser:
                         description=(robustness.__doc__ or "").strip(), formatter_class=argparse.RawDescriptionHelpFormatter)
     robustness.add_args(rb)
 
+    from . import loops
+
+    lp = sub.add_parser("loops", help="do the neurons that break the model share a looping direction?",
+                        description=(loops.__doc__ or "").strip(), formatter_class=argparse.RawDescriptionHelpFormatter)
+    loops.add_args(lp)
+
     for name in methods.MODULES:
         mod = methods.get(name)
         p = sub.add_parser(name, help=mod.HELP, description=(mod.__doc__ or "").strip(),
@@ -223,6 +229,10 @@ def main(argv: list[str] | None = None) -> None:
         run(args)
     elif args.cmd == "robustness":
         from .robustness import run
+
+        run(args)
+    elif args.cmd == "loops":
+        from .loops import run
 
         run(args)
     elif args.cmd == "report":

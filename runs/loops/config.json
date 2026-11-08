@@ -1,0 +1,25 @@
+{
+ "panel_dir": "runs/robustness",
+ "ngram": 4,
+ "loop_reply": 0.5,
+ "loop_share": 0.5,
+ "cjk": 0.3,
+ "broken": 2.5,
+ "n_texts": 128,
+ "prefix": 16,
+ "length": 64,
+ "periods": [
+  1,
+  2,
+  3,
+  5,
+  8
+ ],
+ "skip": 4,
+ "massive_ratio": 20.0,
+ "null_share": 0.1,
+ "n_fluent": 12,
+ "n_null": 2000,
+ "seed": 0,
+ "ablate_from": 1
+}

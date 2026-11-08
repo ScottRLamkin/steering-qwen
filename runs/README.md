@@ -15,6 +15,7 @@ caffeinate -i scripts/run_reproduction.sh
 | `search/new-traits/` | `neurons search --trait-set new`: the same search on our ten traits, bf16 |
 | `methods/hedwig-new/`, `methods/hedwig-new-fluent/` | `neurons hedwig` on `search/new-traits`: Big Five mapping and `edits/<trait>.json` for `neurons chat`. `-fluent` (`--fluent-only`) skips neurons the rate stage flagged as broken |
 | `robustness/` | `neurons robustness`: single neurons from both searches, pushed in six model formats |
+| `loops/` | `neurons loops`: do the robustness panel's model-breaking neurons share a looping direction? Column geometry and ablation tests |
 
 ## Files in a `find_neurons.py` / `neurons search` run
 
