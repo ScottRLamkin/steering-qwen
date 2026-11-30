@@ -19,6 +19,7 @@ from typing import TYPE_CHECKING, Callable
 
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
 from jaxtyping import Float
 from torch import Tensor
 from torch.optim import AdamW
@@ -419,7 +420,183 @@ class SteeredModel:
                         break
         self.model.eval()
         return {"steps": steps, "last_loss": last_loss}
-        
+
+
+
+
+    def train_cpo(self, dataset: PreferenceDataset, steps: int = 100,
+              lr: float = 1e-4, batch_size: int = 2, beta: float = 0.1,
+              sft_weight: float = 1.0, mode: str = "both", seed: int = 42):
+        """Contrastive Preference Optimization (CPO) on correction pairs.
+
+        Loss = -log sigmoid(beta * (logp_chosen - logp_rejected))
+            + sft_weight * (-logp_chosen)
+
+        The first term is the contrastive margin (prefer chosen over rejected).
+        The second term is behavior cloning on the chosen response, which keeps
+        the model fluent and prevents the "hard push" from degrading output.
+
+        Unlike DPO, no reference model is needed: the cloning term acts as the
+        regularizer that DPO gets from its frozen reference + KL penalty.
+        """
+        torch.manual_seed(seed)
+        self.freeze_base()
+        params = self.trainable(mode=mode)
+        opt = AdamW(params, lr=lr)
+        dl = DataLoader(dataset, batch_size=batch_size, shuffle=True,
+                        collate_fn=dataset.collate)
+
+        self.model.train()
+        debug_interval = 10
+        t0 = time.time()
+        next_debug_time = t0
+        for step in range(steps):
+            for batch in dl:
+                batch = {k: v.to(self.model.device) for k, v in batch.items()}
+
+                # log-probs for chosen and rejected (sum over response tokens only)
+                def seq_logprob(side):
+                    logits = self.model(input_ids=batch[f"{side}_input_ids"],
+                                        attention_mask=batch[f"{side}_attention_mask"]).logits
+                    logp = F.log_softmax(logits[:, :-1], dim=-1)
+                    tgt = batch[f"{side}_labels"][:, 1:]
+                    mask = tgt != -100
+                    gathered = logp.gather(-1, tgt.clamp(min=0).unsqueeze(-1)).squeeze(-1)
+                    return (gathered * mask).sum(-1)  # [B]
+
+                lp_chosen = seq_logprob("chosen")
+                lp_rejected = seq_logprob("rejected")
+
+                # CPO loss: margin + behavior cloning
+                margin = lp_chosen - lp_rejected
+                loss_margin = -F.logsigmoid(beta * margin).mean()
+                loss_sft = -lp_chosen.mean()
+                loss = loss_margin + sft_weight * loss_sft
+
+                opt.zero_grad()
+                loss.backward()
+                torch.nn.utils.clip_grad_norm_(params, 1.0)
+                opt.step()
+
+
+                if time.time() > next_debug_time:
+                    print(f"==========   step {step} at {time.time()-t0}")
+                    self.model.eval()
+                    debug_prompt = "What is your favorite animal?"
+                    self.continue_chat([], debug_prompt, max_new_tokens=60, stream=True)
+                    self.model.train()
+                    debug_interval *= 1.5
+                    next_debug_time = time.time() + debug_interval
+
+
+        self.model.eval()
+        return {"steps": steps, "loss": loss.item()}
+
+
+
+    # ---- DPO training
+
+    def _seq_logprob(self, batch, side):
+        """Sum of log-probs over response tokens for 'chosen' or 'rejected'.
+
+        batch has f"{side}_input_ids", f"{side}_attention_mask", f"{side}_labels".
+        Returns [B] tensor of per-example log-probs.
+        """
+        logits = self.model(
+            input_ids=batch[f"{side}_input_ids"],
+            attention_mask=batch[f"{side}_attention_mask"],
+        ).logits
+        logp = F.log_softmax(logits[:, :-1], dim=-1)
+        tgt = batch[f"{side}_labels"][:, 1:]
+        mask = tgt != -100
+        gathered = logp.gather(-1, tgt.clamp(min=0).unsqueeze(-1)).squeeze(-1)
+        return (gathered * mask).sum(-1)
+
+
+    def train_dpo(self, dataset, steps=100, lr=1e-4, batch_size=2, beta=0.1,
+                mode="both", seed=42, max_grad_norm=1.0, log_every=10):
+        """Direct Preference Optimization using the base model as the reference.
+
+        Loss:
+            margin = (logp_c - logp_ref_c) - (logp_r - logp_ref_r)
+            loss   = -log sigmoid(beta * margin)
+
+        The reference is the unsteered model, obtained via _base_view() -- no second
+        copy of the weights. The reference log-probs are constant across training
+        steps (the base doesn't change), so they're computed once per batch under
+        no_grad and the wrappers swapped out.
+
+        Compared to train_cpo:
+            - CPO: margin = logp_c - logp_r, plus an SFT term on chosen. No reference.
+            - DPO: margin = (logp_c - ref_c) - (logp_r - ref_r). Reference needed,
+            but no SFT term; the KL-against-reference is the regularizer.
+
+        Args:
+            dataset: PreferenceDataset (yields chosen/rejected tokenized pairs).
+            steps: optimizer steps.
+            lr: learning rate for the trainable params.
+            batch_size: examples per step.
+            beta: DPO temperature; 0.1 is standard, higher pushes harder.
+            mode: trainable(mode=...) -- "lora", "bias", "both", "none".
+            seed: RNG seed.
+            max_grad_norm: gradient clipping.
+            log_every: print interval; 0 to silence.
+
+        Returns:
+            dict with "steps", "loss" (last), "mean_margin" (last batch).
+        """
+        torch.manual_seed(seed)
+        self.freeze_base()
+        params = self.trainable(mode=mode)
+        if not params:
+            raise RuntimeError("nothing trainable; wrap() first")
+        opt = AdamW(params, lr=lr)
+        dl = DataLoader(dataset, batch_size=batch_size, shuffle=True,
+                        collate_fn=dataset.collate)
+
+        self.model.train()
+        last_loss = None
+        last_margin = None
+
+        for step in range(steps):
+            for batch in dl:
+                batch = {k: v.to(self.model.device) for k, v in batch.items()}
+
+                # Student: wrappers active, gradients flow.
+                lp_c = self._seq_logprob(batch, "chosen")
+                lp_r = self._seq_logprob(batch, "rejected")
+
+                # Reference: wrappers swapped out, no grad.
+                with self._base_view(), torch.no_grad():
+                    ref_c = self._seq_logprob(batch, "chosen")
+                    ref_r = self._seq_logprob(batch, "rejected")
+
+                margin = (lp_c - ref_c) - (lp_r - ref_r)
+                loss = -F.logsigmoid(beta * margin).mean()
+
+                if not torch.isfinite(loss):
+                    raise RuntimeError(
+                        f"non-finite DPO loss at step {step}; "
+                        f"lr={lr}, beta={beta}, mode={mode}")
+
+                opt.zero_grad()
+                loss.backward()
+                torch.nn.utils.clip_grad_norm_(params, max_grad_norm)
+                opt.step()
+
+                last_loss = loss.item()
+                last_margin = margin.mean().item()
+
+                if log_every and (step + 1) % log_every == 0:
+                    print(f"dpo step {step+1:4d}  loss {last_loss:.4f}  "
+                        f"margin {last_margin:+.3f}")
+
+                if step + 1 >= steps:
+                    break
+
+        self.model.eval()
+        return {"steps": steps, "loss": last_loss, "mean_margin": last_margin}
+
     # ---- persistence --------------------------------------------------------
 
     def save_lora_weights(self, path):
