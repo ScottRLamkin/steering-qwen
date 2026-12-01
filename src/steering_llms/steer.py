@@ -426,7 +426,9 @@ class SteeredModel:
 
     def train_cpo(self, dataset: PreferenceDataset, steps: int = 100,
               lr: float = 1e-4, batch_size: int = 2, beta: float = 0.1,
-              sft_weight: float = 1.0, mode: str = "both", seed: int = 42):
+              sft_weight: float = 1.0, mode: str = "both", seed: int = 42,
+              log_every=10, debug_interval: int = 60, debug_prompt: str = "What is your favorite animal?"
+        ):
         """Contrastive Preference Optimization (CPO) on correction pairs.
 
         Loss = -log sigmoid(beta * (logp_chosen - logp_rejected))
@@ -447,13 +449,12 @@ class SteeredModel:
                         collate_fn=dataset.collate)
 
         self.model.train()
-        debug_interval = 10
-        t0 = time.time()
-        next_debug_time = t0
+        last_loss,last_margin = None,None
+        row_counter, t0, next_debug_time, next_debug_count = 0, time.time(),0, 0
         for step in range(steps):
             for batch in dl:
                 batch = {k: v.to(self.model.device) for k, v in batch.items()}
-
+                row_counter += len(batch["chosen_input_ids"])
                 # log-probs for chosen and rejected (sum over response tokens only)
                 def seq_logprob(side):
                     logits = self.model(input_ids=batch[f"{side}_input_ids"],
@@ -477,20 +478,25 @@ class SteeredModel:
                 loss.backward()
                 torch.nn.utils.clip_grad_norm_(params, 1.0)
                 opt.step()
-
-
-                if time.time() > next_debug_time:
+                last_loss = loss.item()
+                last_margin = margin.mean().item()
+                if time.time() > next_debug_time or row_counter > next_debug_count:
                     print(f"==========   step {step} at {time.time()-t0}")
+                    print(f"cpo step {step+1:4d}  loss {last_loss:.4f}  "
+                        f"margin {last_margin:+.3f}")
                     self.model.eval()
-                    debug_prompt = "What is your favorite animal?"
                     self.continue_chat([], debug_prompt, max_new_tokens=60, stream=True)
                     self.model.train()
                     debug_interval *= 1.5
                     next_debug_time = time.time() + debug_interval
-
+                    next_debug_count += log_every
+                if row_counter > steps:
+                    break
+            if row_counter > steps:
+                break
 
         self.model.eval()
-        return {"steps": steps, "loss": loss.item()}
+        return {"steps": row_counter, "loss": last_loss, "mean_margin": last_margin}
 
 
 
@@ -514,7 +520,9 @@ class SteeredModel:
 
 
     def train_dpo(self, dataset, steps=100, lr=1e-4, batch_size=2, beta=0.1,
-                mode="both", seed=42, max_grad_norm=1.0, log_every=10):
+                mode="both", seed=42, max_grad_norm=1.0, log_every=10,
+                debug_interval: int = 60, debug_prompt: str = "What is your favorite animal?"
+):
         """Direct Preference Optimization using the base model as the reference.
 
         Loss:
@@ -555,13 +563,13 @@ class SteeredModel:
                         collate_fn=dataset.collate)
 
         self.model.train()
-        last_loss = None
-        last_margin = None
+        last_loss,last_margin = None,None
+        row_counter, t0, next_debug_time, next_debug_count = 0, time.time(), 0, 0
 
         for step in range(steps):
             for batch in dl:
                 batch = {k: v.to(self.model.device) for k, v in batch.items()}
-
+                row_counter += len(batch["chosen_input_ids"])
                 # Student: wrappers active, gradients flow.
                 lp_c = self._seq_logprob(batch, "chosen")
                 lp_r = self._seq_logprob(batch, "rejected")
@@ -587,15 +595,25 @@ class SteeredModel:
                 last_loss = loss.item()
                 last_margin = margin.mean().item()
 
-                if log_every and (step + 1) % log_every == 0:
+
+                if time.time() > next_debug_time or row_counter > next_debug_count:
+                    print(f"==========   step {step} at {time.time()-t0}")
                     print(f"dpo step {step+1:4d}  loss {last_loss:.4f}  "
                         f"margin {last_margin:+.3f}")
+                    self.model.eval()
+                    self.continue_chat([], debug_prompt, max_new_tokens=60, stream=True)
+                    self.model.train()
+                    debug_interval *= 1.5
+                    next_debug_time = time.time() + debug_interval
+                    next_debug_count += log_every
 
-                if step + 1 >= steps:
+                if row_counter > steps:
                     break
+            if row_counter > steps:
+                break
 
         self.model.eval()
-        return {"steps": steps, "loss": last_loss, "mean_margin": last_margin}
+        return {"steps": row_counter, "loss": last_loss, "mean_margin": last_margin}
 
     # ---- persistence --------------------------------------------------------
 
