@@ -7,7 +7,7 @@ import pytest
 import torch
 from transformers import AutoModelForCausalLM
 
-from steering_llms.model import find_layers
+from steering_llms.model import find_decoder_layers
 from steering_llms.neurons import cli
 from steering_llms.neurons.intervene import Edit, Intervention
 from steering_llms.neurons.loops import Residual, auc, cjk_share, classify, loop_mask, loop_score, residuals
@@ -41,7 +41,7 @@ def test_auc():
 
 def _tiny(tiny_dir):
     model = AutoModelForCausalLM.from_pretrained(tiny_dir, dtype=torch.float32).eval()
-    return model, find_layers(model)[0]
+    return model, find_decoder_layers(model)[0]
 
 
 def test_ablation_removes_the_direction(tiny_dir):

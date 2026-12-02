@@ -189,10 +189,10 @@ def replay(a: argparse.Namespace) -> None:
 def chat(args: argparse.Namespace) -> None:
     from ..discovery import generate_answer
     from .intervene import Intervention, load_edits
-    from ..model import find_layers
+    from ..model import find_decoder_layers
 
     tok, model = load(args)
-    layers = find_layers(model)[0]
+    layers = find_decoder_layers(model)[0]
     edits = [e for p in args.edits for e in load_edits(p)]
     iv = Intervention(layers, edits)
     print(f"{len(edits)} edits on {sum(len(e.index) for e in edits)} neurons", file=sys.stderr)

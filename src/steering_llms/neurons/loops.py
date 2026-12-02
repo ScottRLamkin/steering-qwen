@@ -269,11 +269,11 @@ class Study:
     @property
     def model(self):
         if self._model is None:
-            from ..model import find_layers
+            from ..model import find_decoder_layers
 
             t0 = time.time()
             tok, model = load_format("bf16", self.args.model or DEFAULT_MODEL, self.args.device)
-            self._model = (tok, model, find_layers(model)[0])
+            self._model = (tok, model, find_decoder_layers(model)[0])
             log(f"loaded bf16 in {time.time() - t0:.0f}s")
         return self._model
 

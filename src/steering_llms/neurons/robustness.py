@@ -48,7 +48,7 @@ from torch import nn
 
 from .. import DEFAULT_MODEL, Steerer, load_model
 from .. import discovery as D
-from ..model import QUANT_KINDS, find_layers
+from ..model import QUANT_KINDS, find_decoder_layers
 from .evaluate import COHERENCE, JUDGE, judge_batch, perplexity
 from .gen import generate_batch
 from .intervene import Edit, Intervention
@@ -129,7 +129,7 @@ def load_format(fmt: str, model_id: str = DEFAULT_MODEL, device: str | None = No
     check_format(fmt)
     tok, model = load_model(model_id, device=device, quantize=fmt if fmt in QUANT_KINDS else False)
     if fmt.startswith("fq"):
-        n = fake_quantize(find_layers(model)[0], int(fmt[2:]))
+        n = fake_quantize(find_decoder_layers(model)[0], int(fmt[2:]))
         log(f"fake-quantized {n} decoder Linear layers to {fmt[2:]} bits (groups of 64)")
     return tok, model
 
@@ -211,7 +211,7 @@ class Study:
         if self._model is None:
             t0 = time.time()
             tok, model = load_format(self.fmt, self.args.model or DEFAULT_MODEL, self.args.device)
-            self._model = (tok, model, find_layers(model)[0])
+            self._model = (tok, model, find_decoder_layers(model)[0])
             log(f"loaded {self.fmt} in {time.time() - t0:.0f}s")
         return self._model
 

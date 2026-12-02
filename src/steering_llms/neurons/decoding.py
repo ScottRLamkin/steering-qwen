@@ -17,11 +17,11 @@ from transformers import PreTrainedModel, PreTrainedTokenizerBase
 
 from ..discovery import chat_text
 from ..generate import stop_ids
-from ..model import find_layers
+from ..model import find_decoder_layers
 
 
 def final_norm(model: PreTrainedModel) -> nn.Module:
-    _, path = find_layers(model)
+    _, path = find_decoder_layers(model)
     obj = model
     for p in path.split(".")[:-1]:
         obj = getattr(obj, p)
@@ -52,7 +52,7 @@ def dola_generate(
     ``premature_layers`` index decoder layers whose *output* is the early exit; the default is the
     four layers before the last (sNeuron-TST contrasts against late layers, where style neurons sit).
     """
-    layers, _ = find_layers(model)
+    layers, _ = find_decoder_layers(model)
     n = len(layers)
     cand = premature_layers if premature_layers is not None else list(range(n - 5, n - 1))
     norm = final_norm(model)

@@ -1,9 +1,9 @@
 [project]
 name = "steering-llms"
-version = "0.1.0"
-description = "Steer Qwen3.5 by pushing single MLP neuron directions into the residual stream."
+version = "0.3.1"
+description = "Steer Qwen3.5 by either pushing single MLP neuron directions into the residual stream; or training LoRA layers to inject."
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.13"
 dependencies = [
     "accelerate>=1.15.0",
     # 4-bit NF4 quantization; runs on CUDA, MPS and CPU.
@@ -11,6 +11,7 @@ dependencies = [
     # Triton kernels for Qwen3.5's linear-attention layers. Triton doesn't exist on macOS;
     # there transformers falls back to its pure-PyTorch implementation.
     "flash-linear-attention>=0.6.0; sys_platform != 'darwin'",
+    "jaxtyping>=0.3.11",
     "pillow>=13.0.0",
     "pyarrow>=26.0.1",
     "torch>=2.15.0",
@@ -22,6 +23,11 @@ dependencies = [
 steer = "steering_llms.cli:main"
 neurons = "steering_llms.neurons.cli:main"
 
+[project.optional-dependencies]
+cuda = [
+    "causal-conv1d>=1.7.0; sys_platform == 'linux'",
+]
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
@@ -29,10 +35,34 @@ build-backend = "hatchling.build"
 [dependency-groups]
 dev = [
     "ipykernel>=7.4.0",
+    "ipywidgets>=8.1.9",
+    "jupyter>=1.1.1",
     "jupyterlab",
     "pytest",
     "scikit-learn>=1.9.1",
+    "pytest-timeout",
+    "tqdm>=4.70.1",
+    "wonderwords>=3.0.1",
 ]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["slow: long-running training tests (deselect with -m 'not slow')"]
+
+# One bot's idea of making causal-conv1d friendly with uv
+[tool.uv.extra-build-dependencies]
+causal-conv1d = [{ requirement = "torch", match-runtime = true }]
+
+[tool.uv.extra-build-variables]
+causal-conv1d = { CAUSAL_CONV1D_SKIP_CUDA_BUILD = "FALSE" }
+
+## Another bot's idea of making causal-conv1d friendly with uv
+## Local dev / repo checkout optimization ONLY (ignored by external callers)
+#[tool.uv.sources]
+#causal-conv1d = { index = "astral-cu132" }
+#
+#[[tool.uv.index]]
+#name = "astral-cu132"
+#url = "https://wheels.astral.sh/simple/cu132/"
+#explicit = false
+

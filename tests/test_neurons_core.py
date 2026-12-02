@@ -8,7 +8,7 @@ import torch
 from conftest import DEVICES
 from transformers import AutoModelForCausalLM
 
-from steering_llms import find_layers, load_model
+from steering_llms import find_decoder_layers, load_model
 from steering_llms.neurons import (
     Collector,
     Edit,
@@ -35,7 +35,7 @@ W = 128  # tiny model's d_ff
 @pytest.fixture(scope="module")
 def cpu_model(tiny_dir):
     tok, model = load_model(tiny_dir, device="cpu", quantize=False, verbose=False)
-    return tok, model, find_layers(model)[0]
+    return tok, model, find_decoder_layers(model)[0]
 
 
 @pytest.fixture(scope="module")
@@ -44,7 +44,7 @@ def f32_model(tiny_dir):
     from transformers import AutoTokenizer
 
     model = AutoModelForCausalLM.from_pretrained(tiny_dir, dtype=torch.float32).eval()
-    return AutoTokenizer.from_pretrained(tiny_dir), model, find_layers(model)[0]
+    return AutoTokenizer.from_pretrained(tiny_dir), model, find_decoder_layers(model)[0]
 
 
 def ids_of(tok, text="The quick brown fox jumps over the lazy dog."):
@@ -82,7 +82,7 @@ def test_sites_have_expected_widths(cpu_model):
 def test_act_and_down_in_edits_agree(tiny_dir, device, op, value):
     """Scaling silu(gate) scales silu(gate)*up by the same factor, so both sites give one result."""
     tok, model = load_model(tiny_dir, device=device, quantize=False, verbose=False)
-    layers = find_layers(model)[0]
+    layers = find_decoder_layers(model)[0]
     ids = ids_of(tok)
     base = logits(model, ids)
     out = {}
@@ -198,7 +198,7 @@ def test_edit_and_set_round_trip(tmp_path):
 @pytest.mark.parametrize("device", DEVICES)
 def test_collector_matches_direct_read(tiny_dir, device):
     tok, model = load_model(tiny_dir, device=device, quantize=False, verbose=False)
-    layers = find_layers(model)[0]
+    layers = find_decoder_layers(model)[0]
     texts = ["Hello there, how are you?", "A much longer sentence about the weather and the sea.", "Hi there"]
     samples = [Sample(tok.encode(t), 1, None, "g") for t in texts]
     samples[1].end = 6
@@ -228,7 +228,7 @@ def test_collector_matches_direct_read(tiny_dir, device):
 @pytest.mark.parametrize("device", DEVICES)
 def test_collector_pools_max_and_last(tiny_dir, device):
     tok, model = load_model(tiny_dir, device=device, quantize=False, verbose=False)
-    layers = find_layers(model)[0]
+    layers = find_decoder_layers(model)[0]
     s = [Sample(tok.encode("one two three four"), 1, None, "a"), Sample(tok.encode("five six"), 0, None, "b")]
     for pool in ("max", "last"):
         st = Collector(layers, Site.DOWN_IN, [1], pool=pool, moments=False).run(model, s)
@@ -242,7 +242,7 @@ def test_collector_pools_max_and_last(tiny_dir, device):
 @pytest.mark.parametrize("device", DEVICES)
 def test_paired_sq_diff_self_is_zero(tiny_dir, device):
     tok, model = load_model(tiny_dir, device=device, quantize=False, verbose=False)
-    layers = find_layers(model)[0]
+    layers = find_decoder_layers(model)[0]
     s = [Sample(tok.encode("a b c d e"), 1), Sample(tok.encode("f g"), 0)]
     sq, n = paired_sq_diff(model, layers, model, layers, s, Site.DOWN_IN)
     assert n == 4 + 2 - 0 and sq.shape == (4, W) and sq.abs().max() == 0

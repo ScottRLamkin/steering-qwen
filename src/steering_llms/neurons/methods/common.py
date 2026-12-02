@@ -12,7 +12,7 @@ import torch
 from torch import nn
 from transformers import PreTrainedModel, PreTrainedTokenizerBase
 
-from ...model import find_layers, quant_kind
+from ...model import find_decoder_layers, quant_kind
 from ..intervene import Edit
 from ..neuronset import NeuronSet, load_sets, save_sets
 
@@ -28,7 +28,7 @@ class Ctx:
     def __post_init__(self) -> None:
         self.run_dir = Path(self.run_dir)
         self.run_dir.mkdir(parents=True, exist_ok=True)
-        self.layers = find_layers(self.model)[0]
+        self.layers = find_decoder_layers(self.model)[0]
         self._t0 = time.time()
 
     @property

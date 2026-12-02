@@ -24,7 +24,7 @@ import argparse
 import torch
 
 from ... import load_model
-from ...model import find_layers
+from ...model import find_decoder_layers
 from .. import data
 from ..collect import Sample, paired_sq_diff
 from ..evaluate import label_probs, random_like, refusal_rate
@@ -60,7 +60,7 @@ _M1: dict = {}
 def base_model(ctx: Ctx, args: argparse.Namespace):
     if "m" not in _M1:
         _M1["tok"], _M1["m"] = load_model(args.base_model, device=args.device, quantize=args.quantize)
-    return _M1["m"], find_layers(_M1["m"])[0]
+    return _M1["m"], find_decoder_layers(_M1["m"])[0]
 
 
 @torch.no_grad()

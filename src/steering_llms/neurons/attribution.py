@@ -22,7 +22,7 @@ import torch
 from torch import Tensor, nn
 from transformers import PreTrainedModel
 
-from ..model import find_layers
+from ..model import find_decoder_layers
 from .sites import Site, check_layers, hook_site, site_width
 
 Metric = Callable[[Tensor], Tensor]
@@ -183,7 +183,7 @@ def fp32_logit_readout(model: PreTrainedModel, tokens: list[int]) -> Callable[[T
     if not w.is_floating_point() or w.dim() != 2:
         return None
     W = w[tokens].detach().float()
-    _, path = find_layers(model)
+    _, path = find_decoder_layers(model)
     body = model
     for p in path.split(".")[:-1]:
         body = getattr(body, p)
