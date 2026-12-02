@@ -29,3 +29,6 @@ runs/quant/*/npti/edits/
 runs/quant/*.out
 # Temporary files
 tmp/
+
+# Checkpoints the notebooks write next to themselves (shipped ones live in assets/)
+notebooks/*.pth
