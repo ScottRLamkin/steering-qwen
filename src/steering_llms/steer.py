@@ -41,7 +41,19 @@ if TYPE_CHECKING:
     from .data import ChatDataset
 
 # ---------- module-level helpers (no SteeredModel coupling) ----------
-    
+
+def release_allocator_cache(device: torch.device) -> None:
+    """Hand the MPS allocator's cached blocks back to the system (no-op elsewhere).
+
+    Training batches vary in length, so each step asks for differently sized activation
+    buffers. The MPS allocator keeps freed blocks cached up to ~1.7x the recommended working
+    set; on a 24 GB Mac it grew from 14 to 24.5 GiB over 400 refusal samples and training
+    slowed to 12 s/sample in swap. Emptying the cache after every optimizer step held it at
+    8.1 GiB and 1.4 s/sample."""
+    if device.type == "mps":
+        torch.mps.empty_cache()
+
+
 class SteeredModel:
     """Wraps a (possibly 4-bit) causal LM and lets you steer it at chosen MLP layers.
 
@@ -77,6 +89,7 @@ class SteeredModel:
         self.dtype: torch.dtype = dtype
         self.tweaks: dict[int, LoRATweak] = {}
         self._base_med: dict[int, float] = {}
+        self._calib_chat: bool = False
         self._calib: list[str] = calib_prompts or [
             "The quick brown fox jumps over the lazy dog.",
             "Explain photosynthesis in one sentence.",
@@ -126,20 +139,50 @@ class SteeredModel:
                 w.lora_scale = saved[k]
 
     @torch.no_grad()
+    def _layer_norms(self, input_ids: Tensor) -> list[Tensor]:
+        """||residual leaving each layer|| per token, excluding position 0 (float32, CPU).
+
+        Read with forward hooks on the decoder layers rather than ``output_hidden_states``:
+        ``hidden_states[L]`` is the residual *entering* layer L, and transformers replaces the
+        last hidden state with the final-normed one.
+        """
+        norms: list[Tensor] = [torch.empty(0)] * len(self.layers)
+
+        def recorder(i: int):
+            def hook(mod, inp, out):
+                h = out[0] if isinstance(out, tuple) else out
+                norms[i] = h[0, 1:].float().norm(dim=-1).cpu()
+
+            return hook
+
+        handles = [layer.register_forward_hook(recorder(i)) for i, layer in enumerate(self.layers)]
+        try:
+            self.model(input_ids=input_ids.to(self.model.device), use_cache=False, logits_to_keep=1)
+        finally:
+            for h in handles:
+                h.remove()
+        return norms
+
+    @torch.no_grad()
     def _fill_base_med(self):
-        """One calibration pass fills base_median_norm for *every* layer at once."""
+        """One calibration pass fills base_median_norm for *every* layer at once.
+
+        The calibration prompts are tokenized as plain text, or chat-formatted when
+        ``_calib_chat`` is set (the ``Steerer`` facade's calibration, as before SteeredModel).
+        """
         if self._base_med:
             return
-        all_norms = {l: [] for l in range(len(self.layers) + 1)}
+        per_layer: list[list[Tensor]] = [[] for _ in self.layers]
         with self._base_view():
             for t in self._calib:
-                enc = self.tok(t, return_tensors="pt").to(self.model.device)
-                hs = self.model(**enc, output_hidden_states=True).hidden_states
-                for l in range(len(self.layers) + 1):
-                    h = hs[l][0, 1:].float()
-                    all_norms[l].append(h.norm(dim=-1))
-        for l, ns in all_norms.items():
-            self._base_med[l] = torch.cat(ns).median().item()
+                if getattr(self, "_calib_chat", False):
+                    ids = chat_inputs(self.tok, t, self.model.device)["input_ids"]
+                else:
+                    ids = self.tok(t, return_tensors="pt")["input_ids"]
+                for i, n in enumerate(self._layer_norms(ids)):
+                    per_layer[i].append(n)
+        for i, ns in enumerate(per_layer):
+            self._base_med[i] = torch.cat(ns).median().item()
 
     def base_median_norm(self, L):
         """Median ||residual leaving layer L|| for the *base* model. Cached for all L."""
@@ -412,6 +455,7 @@ class SteeredModel:
                         batch_count += micro_batch_size
                     torch.nn.utils.clip_grad_norm_(params, max_grad_norm)
                     opt.step()
+                    release_allocator_cache(self.model.device)
                     last_loss = accum
                     pbar.update(batch_count)
                     pbar.set_postfix(loss=f"{last_loss:.4f}") # Optional: display live metrics
@@ -483,6 +527,7 @@ class SteeredModel:
                 loss.backward()
                 torch.nn.utils.clip_grad_norm_(params, 1.0)
                 opt.step()
+                release_allocator_cache(self.model.device)
                 last_loss = loss.item()
                 last_margin = margin.mean().item()
                 if time.time() > next_debug_time or row_counter > next_debug_count:
@@ -596,6 +641,7 @@ class SteeredModel:
                 loss.backward()
                 torch.nn.utils.clip_grad_norm_(params, max_grad_norm)
                 opt.step()
+                release_allocator_cache(self.model.device)
 
                 last_loss = loss.item()
                 last_margin = margin.mean().item()
@@ -761,6 +807,7 @@ class Steerer:
         sm.tweaks = {}
         sm._base_med = {}
         sm._calib = calib or CALIB
+        sm._calib_chat = True   # the original Steerer measured chat-formatted prompts
         self.sm = sm
         self._spec_snapshot = None   # for steering() restore
 
@@ -771,6 +818,8 @@ class Steerer:
     def tok(self):    return self.sm.tok
     @property
     def layers(self): return self.sm.layers
+    @property
+    def layers_path(self): return self.sm.layer_path
     @property
     def calib(self):  return self.sm._calib
     @property
@@ -820,29 +869,9 @@ class Steerer:
         with self.sm._base_view():
             yield
 
-    @torch.no_grad()
     def _layer_norms(self, input_ids: Tensor) -> list[Tensor]:
-        """||residual leaving each layer|| per token, excluding position 0 (float32, CPU).
-
-        Read with forward hooks on the decoder layers rather than ``output_hidden_states``:
-        transformers replaces the last hidden state with the final-normed one.
-        """
-        norms: list[Tensor] = [torch.empty(0)] * len(self.layers)
-
-        def recorder(i: int):
-            def hook(mod, inp, out):
-                h = out[0] if isinstance(out, tuple) else out
-                norms[i] = h[0, 1:].float().norm(dim=-1).cpu()
-
-            return hook
-
-        handles = [layer.register_forward_hook(recorder(i)) for i, layer in enumerate(self.layers)]
-        try:
-            self.model(input_ids=input_ids.to(self.model.device), use_cache=False, logits_to_keep=1)
-        finally:
-            for h in handles:
-                h.remove()
-        return norms
+        """||residual leaving each layer|| per token, excluding position 0 (float32, CPU)."""
+        return self.sm._layer_norms(input_ids)
 
     @torch.no_grad()
     def calibrate_on_texts(self, texts: list[str]) -> dict[int, float]:
