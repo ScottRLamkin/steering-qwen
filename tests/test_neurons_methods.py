@@ -40,11 +40,17 @@ class FakeClassifier:
         return 0.5
 
 
+# The quick suite (-m "not slow") runs these four, which between them cover the shared plumbing
+# (discover, sets, evaluate), generation, activation collection, a classifier, DoLa and attribution
+# patching, in a few seconds. The others take 7-33 s each and run in the full suite.
+QUICK = {"atp", "emotion", "safety", "sneuron-tst"}
+
+
 def test_every_method_is_listed():
     assert set(SMALL) == set(methods.MODULES)
 
 
-@pytest.mark.parametrize("name", list(SMALL))
+@pytest.mark.parametrize("name", [pytest.param(n, marks=() if n in QUICK else pytest.mark.slow) for n in SMALL])
 def test_recipe_runs_on_tiny_model(name, tiny_dir, tmp_path, monkeypatch):
     mod = methods.get(name)
     if hasattr(mod, "Classifier"):
@@ -81,6 +87,7 @@ def test_quant_flags():
     assert p.parse_args(["cps"]).quantize is None
 
 
+@pytest.mark.slow
 @pytest.mark.parametrize("rediscover", [False, True])
 def test_replay_reuses_sets_on_nf4(rediscover, tiny_dir, tmp_path, monkeypatch):
     """Replay a bf16 run on the NF4 model: the saved settings come back, the sets are copied unless

@@ -47,7 +47,7 @@ dev = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-markers = ["slow: long-running training tests (deselect with -m 'not slow')"]
+markers = ["slow: long-running tests: whole recipes and studies end to end, training (deselect with -m 'not slow')"]
 
 # One bot's idea of making causal-conv1d friendly with uv
 [tool.uv.extra-build-dependencies]

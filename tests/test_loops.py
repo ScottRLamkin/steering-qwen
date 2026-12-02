@@ -70,6 +70,7 @@ def test_adding_a_column_is_the_neuron_push(tiny_dir):
     assert torch.allclose(a, b, atol=1e-4)
 
 
+@pytest.mark.slow
 def test_stages_end_to_end(tiny_dir, tmp_path):
     study = tmp_path / "study"
     study.mkdir()

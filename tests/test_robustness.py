@@ -68,6 +68,7 @@ def test_rank_statistics():
     assert spearman(x, y) > 0.6 and abs(partial_spearman(x, y, z.tolist())) < 0.15
 
 
+@pytest.mark.slow
 def test_study_end_to_end_on_tiny_model(tiny_dir, tmp_path):
     search = tmp_path / "search"
     cli.main(["search", "all", "--run-dir", str(search), "--model", tiny_dir, "--device", "cpu", "--no-quantize",

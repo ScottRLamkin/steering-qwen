@@ -467,8 +467,11 @@ live) are particularly useful layers to steer for fiction writing.
 ## Tests
 
 ```bash
-uv run pytest
+uv run pytest -m "not slow"   # quick: about 40 s, every module except the long end-to-end runs
+uv run pytest                 # full: about 4.5 min
 ```
+
+The quick suite skips tests marked `slow`: ten of the fourteen recipes run end to end, `neurons replay`, and the robustness and loops studies end to end. It still runs four recipes end to end (atp, emotion, safety, sneuron-tst), the search pipeline, and every unit test on every device and format. Run the full suite before merging, and after changing a recipe, the persona score, replay, or a study's stages.
 
 - **Spoofed CUDA:** `tests/test_load_model.py` fakes CUDA/MPS availability and checks the exact arguments `load_model` passes to transformers. On CUDA these must match the original notebook: NF4, bf16 compute, `device_map="auto"`, `max_memory`.
 - **Tiny model on every device:** `tests/test_steer.py` builds a tiny random Qwen3.5 (same hybrid architecture, 16M params). It tests steering on every device found (cpu, mps, cuda), each in bf16 and in bitsandbytes 4-bit.
@@ -476,7 +479,7 @@ uv run pytest
 - **Real CUDA:** on any NVIDIA machine, run `uv run pytest` and the check script; the tests add `cuda` variants automatically. Without a local GPU, use Google Colab: [`colab/cuda_check.ipynb`](colab/cuda_check.ipynb) installs the locked environment on a Colab GPU, runs all of the above, and prints a pass/fail summary. Open it in Colab, set Runtime → T4 GPU, then Run all:
   https://colab.research.google.com/github/ramayer/steering-qwen/blob/main/colab/cuda_check.ipynb
 
-The first run fetches the Qwen3.5 config and tokenizer (~12 MB). After that the suite takes about 4 minutes on an M4 Pro, most of it in the neuron-method tests.
+The first run fetches the Qwen3.5 config and tokenizer (~12 MB). After that the full suite takes about 4.5 minutes on an M4 Pro, 80% of it in the neuron-method recipe runs.
 
 ## Library
 
