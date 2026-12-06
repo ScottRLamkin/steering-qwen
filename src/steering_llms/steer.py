@@ -108,6 +108,47 @@ class SteeredModel:
         """Build a SteeredModel around an already-loaded model and tokenizer."""
         return cls(model_id=None, tok=tok, model=model, **kwargs)
 
+    # ---- steering sites -----------------------------------------------------
+    #
+    # Dense MLPs (Qwen3.5) are steered at ``layer.mlp.down_proj``: a LoRATweak replaces that Linear.
+    # Mixture-of-experts layers (Qwen4) have no single down_proj: the routed experts live in 3D
+    # tensors and only a shared expert is an ``nn.Linear``. There the whole ``layer.mlp`` block is
+    # wrapped, so the bias and the low-rank term act on the block's output, before the layer mixes
+    # it into its hyper-connection streams. Neuron columns come from the shared expert's down_proj
+    # (its neurons are active on every token, like a dense MLP's).
+
+    def is_moe(self, L: int) -> bool:
+        """True if layer L's MLP is a mixture-of-experts block (``experts`` + ``shared_expert``)."""
+        mlp = self._unwrapped_mlp(L)
+        return hasattr(mlp, "experts") and hasattr(mlp, "shared_expert")
+
+    def _unwrapped_mlp(self, L: int) -> nn.Module:
+        mlp = self.layers[L].mlp
+        return mlp.base if isinstance(mlp, LoRATweak) else mlp
+
+    def _site(self, L: int) -> tuple[nn.Module, str]:
+        """(parent, attribute) of the module a LoRATweak replaces at layer L."""
+        if self.is_moe(L):
+            return self.layers[L], "mlp"
+        return self.layers[L].mlp, "down_proj"
+
+    def _set_site(self, L: int, module: nn.Module) -> None:
+        parent, attr = self._site(L)
+        setattr(parent, attr, module)
+
+    def _neuron_proj(self, L: int) -> nn.Module:
+        """The Linear whose input columns are layer L's neurons (dense down_proj or the shared expert's)."""
+        if self.is_moe(L):
+            return self._unwrapped_mlp(L).shared_expert.down_proj
+        return self.layers[L].mlp.down_proj
+
+    @property
+    def hc_count(self) -> int:
+        """Residual streams per token: 1, or Qwen4's hyper-connection count."""
+        cfg = self.model.config
+        cfg = cfg.get_text_config() if hasattr(cfg, "get_text_config") else cfg
+        return int(getattr(cfg, "hc_count", 1) or 1)
+
     # ---- calibration --------------------------------------------------------
 
     @contextlib.contextmanager
@@ -115,13 +156,13 @@ class SteeredModel:
         """Temporarily swap every LoRATweak back to its base module."""
         saved = {}
         for L, w in self.tweaks.items():
-            self.layers[L].mlp.down_proj = w.base
+            self._set_site(L, w.base)
             saved[L] = w
         try:
             yield
         finally:
             for L, w in saved.items():
-                self.layers[L].mlp.down_proj = w
+                self._set_site(L, w)
 
     @contextlib.contextmanager
     def lora_scale(self,scale: float, overrides:dict[int:float]={}):
@@ -142,16 +183,26 @@ class SteeredModel:
     def _layer_norms(self, input_ids: Tensor) -> list[Tensor]:
         """||residual leaving each layer|| per token, excluding position 0 (float32, CPU).
 
+        With hyper-connections (Qwen4) a layer outputs ``hc_count`` streams side by side; the norm
+        is then taken per stream and averaged over streams, the size a vector added at the MLP
+        output competes with once the layer injects it into each stream.
+
         Read with forward hooks on the decoder layers rather than ``output_hidden_states``:
         ``hidden_states[L]`` is the residual *entering* layer L, and transformers replaces the
         last hidden state with the final-normed one.
         """
         norms: list[Tensor] = [torch.empty(0)] * len(self.layers)
+        hc = self.hc_count
 
         def recorder(i: int):
             def hook(mod, inp, out):
                 h = out[0] if isinstance(out, tuple) else out
-                norms[i] = h[0, 1:].float().norm(dim=-1).cpu()
+                h = h[0, 1:].float()
+                if hc > 1:
+                    h = h.unflatten(-1, (hc, -1))
+                    norms[i] = h.norm(dim=-1).mean(dim=-1).cpu()
+                else:
+                    norms[i] = h.norm(dim=-1).cpu()
 
             return hook
 
@@ -200,8 +251,8 @@ class SteeredModel:
         if not 0 <= L < len(self.layers):
             raise ValueError(f"layer {L} out of range (model has {len(self.layers)} layers)")
         assert isinstance(self.layers[L].mlp, nn.Module), f"layer {L} has no mlp"
-        assert hasattr(self.layers[L].mlp, "down_proj"), f"layer {L} has no mlp.down_proj"
-        width = self.layers[L].mlp.down_proj.in_features
+        assert self.is_moe(L) or hasattr(self.layers[L].mlp, "down_proj"), f"layer {L} has no mlp.down_proj"
+        width = self._neuron_proj(L).in_features
         if not 0 <= n < width:
             raise ValueError(f"neuron {n} out of range (layer {L} MLP has {width} neurons)")
 
@@ -211,10 +262,11 @@ class SteeredModel:
 
         Uses __call__ (not .forward) so active steering on this layer is reflected --
         the current model is the real model. To measure the base substrate, use
-        _base_view() or clear() first.
+        _base_view() or clear() first. On a mixture-of-experts layer it is column n of the
+        shared expert's down_proj (steering there wraps the whole block, not this Linear).
         """
         self._check(L, n)
-        dp = self.layers[L].mlp.down_proj
+        dp = self._neuron_proj(L)
         dev = dp.weight.device if dp.weight.device.type != "meta" else self.model.device
         e = torch.zeros(1, dp.in_features, dtype=self.model.dtype, device=dev)
         e[0, n] = 1.0
@@ -235,15 +287,22 @@ class SteeredModel:
     # ---- wrapping -----------------------------------------------------------
 
     def wrap(self, *layers, r=8, alpha=8, bias=None, dtype=torch.bfloat16):
-        """Wrap each layer's down_proj with a LoRATweak (default bias = zeros).
+        """Wrap each layer's steering site with a LoRATweak (default bias = zeros): the dense
+        MLP's down_proj, or a mixture-of-experts layer's whole MLP block.
         Returns {layer: LoRATweak}; also stored in self.tweaks."""
         out = {}
         for L in layers:
             if L in self.tweaks:
                 raise RuntimeError(f"layer {L} already wrapped")
-            dp = self.layers[L].mlp.down_proj # type: ignore
-            w = LoRATweak(dp, bias=bias, r=r, alpha=alpha, compute_dtype=dtype)
-            self.layers[L].mlp.down_proj = w # type: ignore
+            parent, attr = self._site(L)
+            site = getattr(parent, attr)
+            if self.is_moe(L):
+                d = self._neuron_proj(L).out_features
+                w = LoRATweak(site, bias=bias, r=r, alpha=alpha, compute_dtype=dtype,
+                              in_features=d, out_features=d)
+            else:
+                w = LoRATweak(site, bias=bias, r=r, alpha=alpha, compute_dtype=dtype)
+            setattr(parent, attr, w)
             self.tweaks[L] = w
             out[L] = w
         return out
@@ -294,7 +353,7 @@ class SteeredModel:
             for L in wrapped_here:
                 w = self.tweaks[L]
                 if (w.bias == 0).all() and (w.B == 0).all():
-                    self.layers[L].mlp.down_proj = w.base
+                    self._set_site(L, w.base)
                     del self.tweaks[L]
 
 
@@ -760,9 +819,9 @@ class SteeredModel:
     # ---- cleanup ------------------------------------------------------------
 
     def clear(self):
-        """Unwrap every layer, restoring the original down_proj. Base-norm cache kept."""
+        """Unwrap every layer, restoring the original modules. Base-norm cache kept."""
         for L, w in list(self.tweaks.items()):
-            self.layers[L].mlp.down_proj = w.base
+            self._set_site(L, w.base)
         self.tweaks.clear()
 
 #######################################################################
@@ -911,7 +970,7 @@ class Steerer:
         bitsandbytes weights.
         """
         with self._unsteered():
-            dp = self.layers[L].mlp.down_proj
+            dp = self.sm._neuron_proj(L)
             device = dp.weight.device if dp.weight.device.type != "meta" else self.model.device
             out = []
             for s in range(0, dp.in_features, chunk):
