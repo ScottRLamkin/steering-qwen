@@ -320,6 +320,16 @@ uv run scripts/notebook_demos.py --filter cats
 uv run scripts/dose_sweep.py --layer 14 --neuron 8949 --doses -0.4 0.2 0.4
 ```
 
+Maintenance:
+
+```bash
+scripts/sync_upstream.sh --check                     # what ramayer/steering-qwen has that we lack
+scripts/sync_upstream.sh                             # merge it on a sync-upstream-YYYYMMDD branch, run quick tests
+uv run scripts/run_notebooks.py notebooks/*.ipynb    # run notebooks headless into runs/notebooks/
+```
+
+The full sync routine, including the MPS notebook check and the fork PR, is in [`.claude/skills/sync-upstream/SKILL.md`](.claude/skills/sync-upstream/SKILL.md).
+
 ## Finding neurons
 
 `neurons search` searches the model for neurons that produce a trait. It is a PyTorch
@@ -460,7 +470,7 @@ uv run jupyter lab
 In VS Code, pick the `.venv` interpreter as the kernel. The helpers live in `src/steering_llms/`.
 `Steering_LLMs.ipynb` imports them and keeps its original function names (`try_steering`, `set_steer`, `gen`, ...).
 
-Every notebook runs end to end at its own settings on an M4 Pro (24 GB, bf16 on MPS). The executed copies and notes are in [`runs/notebooks/`](runs/notebooks/NOTES.md). Times are from that run:
+Every notebook runs end to end at its own settings on an M4 Pro (24 GB, bf16 on MPS). The executed copies and notes are in [`runs/notebooks/`](runs/notebooks/NOTES.md), made with `uv run scripts/run_notebooks.py`. Times are from that run:
 
 | notebook | what it shows | M4 Pro |
 |---|---|---|
@@ -504,6 +514,7 @@ The quick suite skips tests marked `slow`: ten of the fourteen recipes run end t
 - **Spoofed CUDA:** `tests/test_load_model.py` fakes CUDA/MPS availability and checks the exact arguments `load_model` passes to transformers. On CUDA these must match the original notebook: NF4, bf16 compute, `device_map="auto"`, `max_memory`.
 - **Tiny model on every device:** `tests/test_steer.py` builds a tiny random Qwen3.5 (same hybrid architecture, 16M params). It tests steering on every device found (cpu, mps, cuda), each in bf16 and in bitsandbytes 4-bit.
 - **Training:** `tests/test_training.py` trains a LoRA on the tiny model for a few steps on every device, and checks that on MPS the allocator cache is released after each optimizer step.
+- **Tiny Qwen4:** `tests/test_qwen4.py` checks steering, calibration, training, and saving and loading on a tiny random Qwen4 (mixture-of-experts MLP, 4 hyper-connection streams). It needs transformers 5.26, so it is skipped in the default environment. Run it with `uv run --with "transformers==5.26.0" pytest tests/test_qwen4.py`. What Qwen4 means for each notebook is in [`QWEN4.md`](QWEN4.md).
 - **Real model:** `scripts/check_against_notebook.py` loads Qwen3.5-4B and checks memory, calibration numbers, steering and restoring the baseline. It also reports how closely generations match the CUDA outputs saved in the notebook. Pass `--quantize` or `--no-quantize` to pick the precision.
 - **Real CUDA:** on any NVIDIA machine, run `uv run pytest` and the check script; the tests add `cuda` variants automatically. Without a local GPU, use Google Colab: [`colab/cuda_check.ipynb`](colab/cuda_check.ipynb) installs the locked environment on a Colab GPU, runs all of the above, and prints a pass/fail summary. Open it in Colab, set Runtime → T4 GPU, then Run all:
   https://colab.research.google.com/github/ramayer/steering-qwen/blob/main/colab/cuda_check.ipynb
