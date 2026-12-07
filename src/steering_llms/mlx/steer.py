@@ -85,6 +85,26 @@ def _checkpointed(orig: Callable) -> Callable:
     return call
 
 
+def _as_traced(fn: Callable) -> tuple[mx.array, ...]:
+    """Evaluate ``fn()`` (a tuple of arrays) the way it runs inside ``value_and_grad``, without its gradients.
+
+    MLX's fast ops (attention, norms) switch to an unfused fallback while tracing for gradients, so a
+    plain forward and the policy's forward inside ``value_and_grad`` differ by bf16 rounding. On Qwen4
+    that flips expert routing: a plain-forward DPO reference was 1.1 nats off the policy at step 0,
+    where the two should be identical. Differentiating with respect to a dummy that the outputs don't
+    depend on runs ``fn`` under the same tracing, and its backward pass is trivial."""
+    out = []
+
+    def f(dummy):
+        out[:] = fn()
+        return sum(x.sum() for x in out) + 0 * dummy
+
+    mx.value_and_grad(f)(mx.array(0.0))
+    out = [mx.stop_gradient(x) for x in out]
+    mx.eval(out)
+    return tuple(out)
+
+
 def _adamw(lr: float, weight_decay: float = 0.01) -> optim.AdamW:
     """torch.optim.AdamW's update: its defaults (betas, eps, weight decay 0.01) and bias correction,
     which MLX's AdamW leaves off by default."""
@@ -506,9 +526,8 @@ class MLXSteeredModel:
                     batch = _to_mx(batch)
                     row_counter += batch["chosen_input_ids"].shape[0]
                     with self._base_view():
-                        ref_c = mx.stop_gradient(self._seq_logprob(batch, "chosen"))
-                        ref_r = mx.stop_gradient(self._seq_logprob(batch, "rejected"))
-                        mx.eval(ref_c, ref_r)
+                        ref_c, ref_r = _as_traced(lambda: (self._seq_logprob(batch, "chosen"),
+                                                           self._seq_logprob(batch, "rejected")))
                     (loss, margin), grads = vg(self.model, batch, ref_c, ref_r)
                     mx.eval(loss)
                     if not np.isfinite(loss.item()):

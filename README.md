@@ -482,6 +482,21 @@ Every notebook runs end to end at its own settings on an M4 Pro (24 GB, bf16 on 
 | [`notebooks/explore_steering_techniques_LoRA_vs_neuron.ipynb`](notebooks/explore_steering_techniques_LoRA_vs_neuron.ipynb) | Its own self-contained wrapper: a refusal LoRA on layers 14 and 17, compared with neuron steering on the same layers | 15 min |
 | [`colab/cuda_check.ipynb`](colab/cuda_check.ipynb) | Checks the locked environment, tests and model on a Colab GPU (CUDA only) | ~10 min on a T4 |
 
+### 02, 02b and 02c on Qwen4
+
+These three notebooks run on either model. Each sets `MODEL` in its first code cell, and the default stays `Qwen/Qwen3.5-4B` in torch. `mlx-community/Qwen4-35B-A3B-3bit-text` runs the same cells in MLX on Apple silicon, through `open_steered(MODEL)` and `steering_llms.mlx.MLXSteeredModel`.
+- **Layer ranges** are fractions of depth: 8–23 of Qwen3.5's 32 becomes 10–29 of Qwen4's 40.
+- **Notebook 02 on Qwen4 cuts examples at 384 tokens.** Longer ones exceed a 24 GB Mac's GPU memory limit during training.
+- **Times on a 24 GB M4 Pro:** 02 takes 103 min (one epoch, 1.7 s per example), 02b 7 min, 02c 3 min. Refusal training takes on Qwen4 from biases alone; CPO reaches "Ligers!" as on Qwen3.5.
+- **To run them:**
+
+```bash
+uv sync --extra mlx
+uv run --extra mlx scripts/run_notebooks.py notebooks/02c_CPO_and_DPO_based_steering.ipynb --model mlx-community/Qwen4-35B-A3B-3bit-text --out runs/notebooks-qwen4
+```
+
+In Jupyter, set `STEERING_MODEL` before starting it, or edit `MODEL`. The executed Qwen4 copies and notes are in [`runs/notebooks-qwen4/`](runs/notebooks-qwen4/NOTES.md). How the MLX backend was checked against torch is in [`QWEN4.md`](QWEN4.md).
+
 ## Observations
 
 
@@ -515,6 +530,7 @@ The quick suite skips tests marked `slow`: ten of the fourteen recipes run end t
 - **Tiny model on every device:** `tests/test_steer.py` builds a tiny random Qwen3.5 (same hybrid architecture, 16M params). It tests steering on every device found (cpu, mps, cuda), each in bf16 and in bitsandbytes 4-bit.
 - **Training:** `tests/test_training.py` trains a LoRA on the tiny model for a few steps on every device, and checks that on MPS the allocator cache is released after each optimizer step.
 - **Tiny Qwen4:** `tests/test_qwen4.py` checks steering, calibration, training, and saving and loading on a tiny random Qwen4 (mixture-of-experts MLP, 4 hyper-connection streams). It needs transformers 5.26, so it is skipped in the default environment. Run it with `uv run --with "transformers==5.26.0" pytest tests/test_qwen4.py`. What Qwen4 means for each notebook is in [`QWEN4.md`](QWEN4.md).
+- **MLX backend:** `tests/test_mlx.py` checks `steering_llms.mlx` on a tiny Qwen3.5 (the same weights as the torch tests) and a tiny 4-bit Qwen4. It also checks it against the torch backend: the same adapter gives the same logits in both, the loss, calibration and CPO loss curves match, and the chunked linear-attention recurrence matches mlx-lm's per-token loop. Run it with `uv run --extra mlx pytest tests/test_mlx.py` (macOS; skipped without MLX). `scripts/check_mlx_parity.py` repeats the comparison on the real Qwen3.5-4B with notebook 01's adapters.
 - **Real model:** `scripts/check_against_notebook.py` loads Qwen3.5-4B and checks memory, calibration numbers, steering and restoring the baseline. It also reports how closely generations match the CUDA outputs saved in the notebook. Pass `--quantize` or `--no-quantize` to pick the precision.
 - **Real CUDA:** on any NVIDIA machine, run `uv run pytest` and the check script; the tests add `cuda` variants automatically. Without a local GPU, use Google Colab: [`colab/cuda_check.ipynb`](colab/cuda_check.ipynb) installs the locked environment on a Colab GPU, runs all of the above, and prints a pass/fail summary. Open it in Colab, set Runtime → T4 GPU, then Run all:
   https://colab.research.google.com/github/ramayer/steering-qwen/blob/main/colab/cuda_check.ipynb

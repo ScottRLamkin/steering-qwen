@@ -36,3 +36,12 @@ Each notebook ran with nbclient, cell by cell, in its own directory, with `HF_HU
   - Loading the 4B model takes 5.8 s either way.
 
 The notebooks write checkpoints next to themselves (`notebooks/*.pth`, gitignored) and 02b's data to `notebooks/tmp/` (gitignored).
+
+## Rerun of 02, 02b and 02c (2026-12-06)
+
+After these three notebooks were made to read the model from `STEERING_MODEL` (with layer ranges as fractions of depth) for the MLX backend, they were rerun here on Qwen3.5-4B with the same setup. The copies above are those reruns, and the results match the first runs:
+- **02:** 72 min, final loss 0.43, refuses France and 1+1/2.
+- **02b:** 3.7 min, final loss 0.0001.
+- **02c:** 1.7 min, both CPO and DPO reach "Ligers!".
+
+The same notebooks on Qwen4 are in [`../notebooks-qwen4/`](../notebooks-qwen4/NOTES.md).
