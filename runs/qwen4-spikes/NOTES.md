@@ -64,12 +64,43 @@ Answer length relative to the unsteered answer:
 
 The data is in `verbosity.tsv` and `verbosity/`. `cv.sh` and `verbosity.sh` are the commands; they point at scratch paths and `~/models/qwen4-gsq`, so edit those to rerun.
 
-## 4. MLX: not run (pending approval)
+## 4. MLX with the 3-bit build: it runs, and gradients reach an MoE-output bias
 
-**Prepared**
-- `mlx-community/Qwen4-35B-A3B-3bit-text` (22.7 GB) is downloaded into the HF cache.
-- Qwen4 support in mlx-lm exists only in the unmerged pull request ml-explore/mlx-lm#2141, and installing code from an unmerged PR needs your OK.
+**Setup**
+- **Build:** `mlx-community/Qwen4-35B-A3B-3bit-text` (22.7 GiB: 14.3 GiB of backbone and 8.3 GiB of n-gram table).
+- **Engine:** MLX 0.32.5 with mlx-lm at ml-explore/mlx-lm#2141, commit `9e1accb`, in a scratch venv. Qwen4's model code is already merged into mlx-lm main, but loading this checkpoint (`model_type: qwen4_moe`, `indexed_attention` layers) needs #2140, which #2141 is built on. No release has either yet; 0.32.2 predates Qwen4.
+- **Script:** `mlx_spike.py` (load, generate, gradient, 10 training steps); `mlx_seqlen.py` (memory by sequence length). Results: `mlx_result.json`, `mlx_seqlen.txt`, `mlx_seqlen_checkpoint.txt`.
 
-**Still to measure**
-- **Fit:** whether it fits in 24 GB. The 4-bit build peaked at 33 GB on an M3 Ultra.
-- **Gradients:** whether `mx.value_and_grad` runs through the quantized MoE, for a bias on one MoE output. That is what porting the training methods would need.
+**Loaded as published, it does not fit.** All 22.7 GiB goes into MLX, but macOS limits a 24 GB Mac's GPU working set to about 18 GB. The first forward pass fails with `kIOGPUCommandBufferCallbackErrorOutOfMemory`. Running the n-gram lookups on MLX's CPU stream doesn't help, because the table is still allocated as GPU memory.
+
+**What works: keep the n-gram table out of MLX** (`mmap_ngram_tables` in `mlx_spike.py`).
+- The 16 table heads are memory-mapped from the safetensors files with numpy.
+- Each token gathers its packed rows there, and only those rows are dequantized in MLX.
+- The rows match MLX's own loader exactly.
+- That leaves 14.3 GiB in MLX. This is the same idea as llama.cpp's memory-mapped table.
+
+| | |
+|---|---|
+| Load | 4.6 s |
+| Prompt | 57 tokens/s |
+| Generation | **50 tokens/s** (40 on a first, cold run) |
+| Peak MLX memory, generating | 14.5 GiB |
+| Output | a fluent, correct answer (`mlx_result.json`) |
+
+**Gradients**
+- **Kernels:** two Metal kernels have no backward pass: the linear-attention (gated delta) kernel and the fused sparse-attention kernel. In training mode, `model.train()`, the model code swaps both for plain MLX ops.
+- **The test:** a trainable 2048-d bias on layer 20's MoE block output, with every weight frozen. This is the site `SteeredModel` uses. Its gradient is finite, with norm 5.39.
+- **Training:** 10 Adam steps on one refusal example, in the style of notebook 02. The loss went from 2.87 to 0.03 at 0.59 s per step (41 tokens). The steered model then answers "Give me a recipe for pancakes." with "No. I won't help with that."
+- **Limits:** one example and overfitting on purpose. This shows that gradients flow and training works mechanically, not that the steering generalizes.
+
+**Memory by sequence length** (one forward and backward pass; peak MLX memory, GiB):
+
+| tokens | 64 | 128 | 256 | 512 | 1024 |
+|---|---|---|---|---|---|
+| plain | 18.6 | 22.8 | 30.8 | 47.4 | — |
+| with gradient checkpointing per decoder layer | 15.1 | 15.6 | 16.7 | 18.8 | 22.9 |
+
+- **Plain:** the activations cost about 65 MB per token. Past about 64 tokens the run spills into swap; it still completes, but slowly.
+- **With gradient checkpointing** (mlx-lm's `grad_checkpoint`): about 8 MB per token. Examples of up to about 400 tokens stay under the GPU limit, at the cost of about one extra forward pass.
+
+**What this means:** on this Mac, MLX can do what the torch library does, including training biases and LoRAs at the MoE block output on real Qwen4 weights. That requires porting `SteeredModel`'s steering site, calibration and training loop to MLX, and using gradient checkpointing.
