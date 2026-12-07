@@ -1,14 +1,15 @@
 """Run notebooks headless, cell by cell, each in its own directory; log progress and errors.
 
     uv run scripts/run_notebooks.py NB [NB ...] [--out runs/notebooks] [--sub 'old=>new' ...]
-                                    [--timeout SECONDS] [--stop-on-error] [--raw]
+                                    [--timeout SECONDS] [--stop-on-error] [--raw] [--model ID]
 
 For each notebook, the executed copy is written to OUT/<name>.ipynb after every cell (the source
 notebook is untouched), and a summary with per-cell seconds and errors to OUT/<name>.json.
 Unless --raw, the copy is trimmed for reading: adjacent stream outputs are merged, progress bars
 keep only their final state, and transformers' repeated slow-kernel fallback notices are dropped.
---sub edits code-cell sources before running (for shortened smoke runs). Exits nonzero if any
-cell failed.
+--sub edits code-cell sources before running (for shortened smoke runs). --model sets
+STEERING_MODEL, which the notebooks that support both models read (02, 02b, 02c); an MLX model
+needs the mlx extra (uv run --extra mlx ...). Exits nonzero if any cell failed.
 """
 
 import argparse
@@ -99,7 +100,10 @@ def main() -> None:
     ap.add_argument("--timeout", type=int, default=4 * 3600, help="per cell")
     ap.add_argument("--stop-on-error", action="store_true")
     ap.add_argument("--raw", action="store_true", help="keep outputs exactly as executed")
+    ap.add_argument("--model", help="STEERING_MODEL for notebooks that read it, e.g. mlx-community/Qwen4-35B-A3B-3bit-text")
     a = ap.parse_args()
+    if a.model:
+        os.environ["STEERING_MODEL"] = a.model
 
     # Offline: models come from the HF cache. Sequential loading: see load_model.
     os.environ.update(HF_HUB_OFFLINE="1", TOKENIZERS_PARALLELISM="false", PYTHONUNBUFFERED="1",
