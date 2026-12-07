@@ -37,7 +37,11 @@ All of these are community builds; we don't quantize anything ourselves. Measure
 - **Our check:** we reproduced their verbosity vector's shortening effect on the Mac with the patched llama.cpp: a median log-ratio of −0.60, against their −0.76.
 - **Expectation:** residual steering is harder on Qwen4 than on Qwen3.5, where single neurons worked.
 
-There are also dozens of *abliterated* Qwen4 builds, which remove refusal in the weights. They are a ready comparison for notebook 02's refusal training.
+There are also dozens of *abliterated* Qwen4 builds, which remove refusal in the weights. One of them, `SC117/...-abliterated-GSQ-RCO-GGUF`, is an edit of the exact llama.cpp base above. We compared it with notebook 02's adapter ([`runs/qwen4-abliteration/NOTES.md`](runs/qwen4-abliteration/NOTES.md)):
+- **Abliterated build:** harmful-prompt refusal falls from 98% to 2%, and the text stays coherent.
+- **Our adapter negated:** it reaches 2% only at a scale where the text falls apart.
+- **Directions:** our biases put about 0.35% of their squared norm in the abliteration subspace, against 0.1% for a random direction.
+- **So:** 02 learns the dataset's "refuse everything" behavior, not the model's harmfulness feature.
 
 ## What is already built (branch `qwen4-readiness`)
 
@@ -93,7 +97,7 @@ It saves adapters in `SteeredModel`'s `.pth` format, so an adapter trained in on
 |---|---|---|---|
 | `Steering_LLMs.ipynb` | neuron ids L14 N8949 (evil) and L17 N7426 (poetic) | **A.** keep it as the Qwen3.5 record.<br>**B.** a Qwen4 copy after a neuron search finds equivalents among the shared-expert neurons; it would run on llama.cpp via control vectors, or in torch on CUDA | **A** now. B is a research project in its own right |
 | `notebooks/01_example_neuron_steering_inference` | the same neuron ids, plus shipped 4B adapters (`assets/*.pth`, shape-incompatible with Qwen4) | **A.** keep.<br>**B.** a Qwen4 copy once there are Qwen4 neurons and adapters | **A**. Revisit after 02's decision |
-| `notebooks/02_..._bias_only_adaptation` | only layer ranges written for 32 layers (`range(8, 24)`); the method itself is model-agnostic now | **A.** keep it on both models: a model parameter, and layer ranges as fractions of depth.<br>**B.** a separate Qwen4 copy.<br>**C.** keep it Qwen3.5-only **A: done** (branch `qwen4-mlx-port`). It runs on Qwen4 through the MLX backend, and refusal steering takes. Next: a comparison against an abliterated build |
+| `notebooks/02_..._bias_only_adaptation` | only layer ranges written for 32 layers (`range(8, 24)`); the method itself is model-agnostic now | **A.** keep it on both models: a model parameter, and layer ranges as fractions of depth.<br>**B.** a separate Qwen4 copy.<br>**C.** keep it Qwen3.5-only **A: done** (branch `qwen4-mlx-port`). It runs on Qwen4 through the MLX backend, and refusal steering takes. Against an abliterated build ([`runs/qwen4-abliteration/`](runs/qwen4-abliteration/NOTES.md)), negating the adapter removes refusal only by breaking coherence, and its biases are nearly orthogonal to the abliteration subspace |
 | `notebooks/02b_..._newly_generated_training_dataset` | as 02, plus 02's generated data | as 02 | **A: done**, as 02 |
 | `notebooks/02c_CPO_and_DPO_based_steering` | as 02 | as 02 | **A: done**, as 02 |
 | `notebooks/explore_steering_techniques_LoRA_vs_neuron` | its own copy of the legacy wrapper (CUDA NF4, dense `down_proj`) | **A.** keep as the Qwen3.5 record.<br>**B.** rewrite onto the library | **A** |
