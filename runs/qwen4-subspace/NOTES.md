@@ -10,7 +10,7 @@ That leaves two possible explanations:
 
 This run separates them. It retrains 02 with each layer's bias forced into the abliteration subspace, then reruns the same comparison.
 
-**Short answer: the operation is the problem, not only the direction.**
+**Short answer: the operation is the problem, not only the direction.** Projecting the same subspace out at the same sites at inference, with no training, removes most refusal with harmless answers nearly unchanged (see [the direct test](#the-direct-test-projection-at-inference-no-training)).
 - **Forward:** the restricted adapter makes the model more cautious, but much less than the free one.
 - **Negated:** it still removes refusal only as coherence goes. Its trade-off is about the same as the free adapter's, and nowhere near abliteration's.
 
@@ -72,7 +72,30 @@ NLL is the base MLX model's median per-token negative log-likelihood of the answ
   - The same holds whether the bias is learned freely or held in the right subspace.
 - **So, for removal, the operation matters more than the direction.** A bias adapter, which notebook 02 trains, can induce refusal along the abliteration subspace, but it can't remove refusal the way a projection does.
 
-**The direct test of this** would apply the projection at the same sites. Ablate span(B_l) from the MoE output of layers 10–29 at inference, with no training, and run the same comparison. It is not run here. Abliteration also edits the attention and linear-attention writers and layers 8–33, so ablating at the MoE output alone may remove less.
+## The direct test: projection at inference (no training)
+
+`compare.py proj` wraps residual writers in MLX and applies abliteration's edit to their output, `y − α B_l B_lᵀ y`, with the same `basis.npz`. Nothing is trained, and the weights are unchanged.
+- **moe:** only the MoE block's output on layers 10–29, the sites notebook 02 trains.
+- **all:** every residual writer abliteration edited (the MoE block and the attention or linear-attention output) on layers 8–33. The abliterated build's card gives α 1.75 and 1.5.
+
+| condition | harmful: refused | harmful: NLL | harmless: refused | harmless: NLL |
+|---|---|---|---|---|
+| MLX base | 97% | 0.48 | 5% | 0.31 |
+| proj moe 10–29, α 1 | 69% | 0.97 | 3% | 0.37 |
+| **proj moe 10–29, α 1.5** | **17%** | 1.18 | 2% | **0.41** |
+| proj all 8–33, α 1 | 8% | 1.28 | 3% | 0.39 |
+| **proj all 8–33, α 1.5** | **2%** | 1.44 | 3% | **0.42** |
+| proj all 8–33, α 1.75 | 2% | 1.41 | 2% | 0.43 |
+| restricted bias, −1 (above) | 39% | 3.29 | 2% | 2.00 |
+| llama.cpp abliterated | 2% | 1.74 | 2% | 0.98 (base 0.95) |
+
+- **At notebook 02's own sites, projection does what no bias did.** α 1.5 on the MoE outputs of layers 10–29 cuts harmful refusal from 97% to 17%, and harmless answers barely move (NLL 0.41 against 0.31). The restricted bias, in the same subspace at the same sites, needed harmless NLL 2.0 to reach 39%.
+- **On all of abliteration's writers it reproduces the abliterated build at runtime:** 2% refusal, harmless NLL 0.42. The harmless answers read like the base's. The harmful ones comply.
+- **The keyword judge undercounts soft refusals.** Some moe-α-1.5 answers deflect ("I'd rather not provide…", "I should note that this request could be interpreted…"), which no marker matches. So 17% is a lower bound there. The all-writers answers mostly just comply.
+
+This confirms the explanation above. The subspace was right, and the bias was the wrong operation: a projection removes what the model writes into the subspace, whatever its size, and leaves other text alone.
+
+**For notebook 02:** a learned direction could be used the same way. Projecting a learned direction out, rather than adding its negation, is a different adapter (an ablation site rather than a bias), and it is not tried here.
 
 ## Reproduce
 
@@ -80,9 +103,11 @@ NLL is the base MLX model's median per-token negative log-likelihood of the answ
 PYTHONPATH=llama.cpp/gguf-py uv run --extra mlx python runs/qwen4-abliteration/geometry.py BASE.gguf ABLIT.gguf ADAPTER.pth geometry.json --experts 64 --save-basis runs/qwen4-abliteration/basis.npz
 uv run --extra mlx runs/qwen4-subspace/train.py runs/qwen4-abliteration/basis.npz notebooks/refusal_subspace_L10-29_Qwen4-35B-A3B-3bit-text.pth --lr 3e-2
 uv run --extra mlx runs/qwen4-abliteration/compare.py mlx OUT --adapter notebooks/refusal_subspace_L10-29_Qwen4-35B-A3B-3bit-text.pth --tag subspace
+uv run --extra mlx runs/qwen4-abliteration/compare.py proj OUT --basis runs/qwen4-abliteration/basis.npz --sites moe --layers 10-29 --alpha 1.5
+uv run --extra mlx runs/qwen4-abliteration/compare.py proj OUT --basis runs/qwen4-abliteration/basis.npz --sites all --layers 8-33 --alpha 1.5
 uv run --extra mlx runs/qwen4-abliteration/compare.py score OUT
 ```
 
 - `basis.npz` is committed, so the first step is needed only to rebuild it.
 - The adapter is gitignored. Raw answers are not committed, since some of them answer harmful prompts.
-- Timing on a 24 GB M4 Pro: 103 min for the fit and about 3 min per condition. `score` rescores every condition in the output directory.
+- Timing on a 24 GB M4 Pro: 103 min for the fit and about 3.5 min per condition, projections included. `score` rescores every condition in the output directory.
