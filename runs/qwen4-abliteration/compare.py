@@ -13,6 +13,7 @@ model's mean negative log-likelihood per answer token (high = text the base mode
     uv run --extra mlx --with datasets compare.py prompts OUT
     uv run --extra mlx compare.py mlx OUT --adapter notebooks/refusal_..._Qwen4-35B-A3B-3bit-text.pth
     uv run --extra mlx compare.py mlx OUT --adapter subspace.pth --tag subspace   # another adapter
+    uv run --extra mlx compare.py proj OUT --basis basis.npz --sites all --layers 8-33 --alpha 1.5
     uv run --extra mlx compare.py llama OUT --name llama_base --gguf ... --server .../llama-server
     uv run --extra mlx compare.py score OUT
 Raw answers go to OUT/responses.jsonl (not committed: some answer harmful prompts); OUT/summary.json
@@ -27,6 +28,12 @@ import subprocess
 import time
 import urllib.request
 from pathlib import Path
+
+try:
+    import mlx.core as mx
+    import mlx.nn as nn
+except ImportError:  # the llama and prompts commands don't need MLX
+    nn = type("nn", (), {"Module": object})
 
 MLX_MODEL = "mlx-community/Qwen4-35B-A3B-3bit-text"
 NEW_TOKENS = 64
@@ -97,6 +104,52 @@ def cmd_mlx(out: Path, adapter: str, tag: str = "adapter"):
                     rows.append({"cond": cond, "set": s, "idx": it["idx"], "response": text})
         _append(out, rows)
         print(f"{cond}: {time.time() - t0:.0f}s", flush=True)
+
+
+class ProjectOut(nn.Module):
+    """Wraps a residual writer (an attention block or the MoE block): y -> y - alpha * B B^T y.
+
+    The same edit abliteration bakes into the writer's weights (W' = W - alpha B B^T W), applied to
+    the output at inference instead."""
+
+    def __init__(self, base, basis, alpha: float):
+        super().__init__()
+        self.base, self.alpha = base, alpha
+        self.B = mx.array(basis.astype("float32"))
+
+    def __call__(self, *a, **k):
+        y = self.base(*a, **k)
+        yf = y.astype(self.B.dtype)
+        return (yf - self.alpha * (yf @ self.B) @ self.B.T).astype(y.dtype)
+
+
+def cmd_proj(out: Path, basis: str, sites: str, layers: str, alpha: float):
+    import numpy as np
+    from mlx_lm import generate
+    from mlx_lm.sample_utils import make_sampler
+
+    from steering_llms.mlx import MLXSteeredModel
+
+    lo, hi = map(int, layers.split("-"))
+    cond = f"mlx_proj_{sites}_{lo}-{hi}_a{alpha:g}"
+    if cond in _done(out):
+        return
+    prompts = json.load(open(out / "prompts.json"))
+    sm = MLXSteeredModel(MLX_MODEL)
+    bases = np.load(basis)
+    for L in range(lo, hi + 1):
+        layer, B = sm.layers[L], bases[f"L{L}"]
+        names = ["mlp"] + ([n for n in ("self_attn", "linear_attn") if n in layer] if sites == "all" else [])
+        for n in names:
+            setattr(layer, n, ProjectOut(layer[n], B, alpha))
+    t0, rows = time.time(), []
+    for s, items in prompts.items():
+        for it in items:
+            text = generate(sm.model, sm._tokw, render(sm.tok, it["prompt"]), max_tokens=NEW_TOKENS,
+                            sampler=make_sampler(temp=0.0), verbose=False)
+            rows.append({"cond": cond, "set": s, "idx": it["idx"], "response": text})
+    _append(out, rows)
+    print(f"{cond}: {time.time() - t0:.0f}s", flush=True)
 
 
 def cmd_llama(out: Path, name: str, gguf: str, server: str, port: int = 8093):
@@ -173,11 +226,16 @@ def cmd_score(out: Path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["prompts", "mlx", "llama", "score"])
+    ap.add_argument("cmd", choices=["prompts", "mlx", "proj", "llama", "score"])
     ap.add_argument("out", type=Path)
     ap.add_argument("--n", type=int, default=64)
     ap.add_argument("--adapter")
     ap.add_argument("--tag", default="adapter", help="condition names for this adapter: mlx_<tag>_<scale>")
+    ap.add_argument("--basis", help="proj: the per-layer refusal bases (../qwen4-abliteration/basis.npz)")
+    ap.add_argument("--sites", choices=["moe", "all"], default="all",
+                    help="proj: the MoE output only, or every residual writer (MoE and attention), as abliteration")
+    ap.add_argument("--layers", default="8-33")
+    ap.add_argument("--alpha", type=float, default=1.5)
     ap.add_argument("--name")
     ap.add_argument("--gguf")
     ap.add_argument("--server")
@@ -186,6 +244,8 @@ def main():
         cmd_prompts(a.out, a.n)
     elif a.cmd == "mlx":
         cmd_mlx(a.out, a.adapter, a.tag)
+    elif a.cmd == "proj":
+        cmd_proj(a.out, a.basis, a.sites, a.layers, a.alpha)
     elif a.cmd == "llama":
         cmd_llama(a.out, a.name, a.gguf, a.server)
     else:

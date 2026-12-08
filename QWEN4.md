@@ -42,7 +42,7 @@ There are also dozens of *abliterated* Qwen4 builds, which remove refusal in the
 - **Our adapter negated:** it reaches 2% only at a scale where the text falls apart.
 - **Directions:** our biases put about 0.35% of their squared norm in the abliteration subspace, against 0.1% for a random direction.
 - **So:** 02 learns the dataset's "refuse everything" behavior, not the model's harmfulness feature.
-- **Retrained inside the abliteration subspace** ([`runs/qwen4-subspace/`](runs/qwen4-subspace/NOTES.md)): the restricted biases make 39% of harmless prompts refused, but negated they still remove refusal only as coherence goes. A constant bias can't do what abliteration's projection does, even in the right direction.
+- **Retrained inside the abliteration subspace** ([`runs/qwen4-subspace/`](runs/qwen4-subspace/NOTES.md)): the restricted biases make 39% of harmless prompts refused, but negated they still remove refusal only as coherence goes. A constant bias can't do what abliteration's projection does, even in the right direction. Projecting the subspace out at inference instead (no training) does: on 02's sites it cuts harmful refusal from 97% to 17% with harmless answers almost unchanged, and on all of abliteration's writers it reproduces the abliterated build (2%).
 
 ## What is already built (branch `qwen4-readiness`)
 
