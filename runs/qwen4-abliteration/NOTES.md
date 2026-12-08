@@ -8,6 +8,8 @@ Notebook 02 trains biases on Qwen4's MoE outputs (layers 10–29) until the mode
 
 So what 02 learns is the dataset's habit of refusing everything, in its own voice. It is not the "this request is harmful" direction that abliteration removes.
 
+A follow-up, [`../qwen4-subspace/`](../qwen4-subspace/NOTES.md), retrains 02 with its biases held inside the abliteration subspace. Negated, they still remove refusal only as coherence goes. `summary.json` here includes its conditions (`mlx_subspace_*`).
+
 ## Setup
 
 **Abliterated build:** [`SC117/Qwen4-35B-A3B-abliterated-GSQ-RCO-GGUF`](https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-GSQ-RCO-GGUF), IQ3_XXS.

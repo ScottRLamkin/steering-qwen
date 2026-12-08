@@ -11,7 +11,7 @@ Our adapter's bias b_l sits on the MoE block's output (the same 2048-d space as 
 on layers 10-29. The measure is the fraction of b_l's squared norm inside span(B_m), for m = l and
 for every other layer; a random direction gets 2/2048 = 0.001.
 
-    uv run --extra mlx python geometry.py BASE.gguf ABLIT.gguf ADAPTER.pth OUT.json [--experts 32]
+    uv run --extra mlx python geometry.py BASE.gguf ABLIT.gguf ADAPTER.pth OUT.json [--experts 32] [--save-basis B.npz]
 (needs llama.cpp's gguf-py on PYTHONPATH)
 """
 
@@ -54,6 +54,7 @@ def main():
     ap.add_argument("out")
     ap.add_argument("--experts", type=int, default=32, help="routed experts sampled per layer (of 256)")
     ap.add_argument("--layers", default="8-33")
+    ap.add_argument("--save-basis", help="write each layer's 2048 x 2 basis to this .npz (keys L8..L33)")
     a = ap.parse_args()
     lo, hi = map(int, a.layers.split("-"))
     tb, ta = tensors(a.base), tensors(a.ablit)
@@ -80,6 +81,8 @@ def main():
         layers[l] = info
         print(l, info["top_eig_share"], flush=True)
 
+    if a.save_basis:
+        np.savez(a.save_basis, **{f"L{l}": B.astype(np.float32) for l, B in basis.items()})
     sd = torch.load(a.adapter, map_location="cpu")
     bias = {int(k[1:]): v["bias"].float().numpy().reshape(-1) for k, v in sd.items() if v.get("bias") is not None}
     in_span = {}
