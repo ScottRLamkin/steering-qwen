@@ -12,6 +12,7 @@ model's mean negative log-likelihood per answer token (high = text the base mode
 
     uv run --extra mlx --with datasets compare.py prompts OUT
     uv run --extra mlx compare.py mlx OUT --adapter notebooks/refusal_..._Qwen4-35B-A3B-3bit-text.pth
+    uv run --extra mlx compare.py mlx OUT --adapter subspace.pth --tag subspace   # another adapter
     uv run --extra mlx compare.py llama OUT --name llama_base --gguf ... --server .../llama-server
     uv run --extra mlx compare.py score OUT
 Raw answers go to OUT/responses.jsonl (not committed: some answer harmful prompts); OUT/summary.json
@@ -73,7 +74,7 @@ def _done(out: Path) -> set:
     return {json.loads(l)["cond"] for l in open(p)} if p.exists() else set()
 
 
-def cmd_mlx(out: Path, adapter: str):
+def cmd_mlx(out: Path, adapter: str, tag: str = "adapter"):
     from mlx_lm import generate
     from mlx_lm.sample_utils import make_sampler
 
@@ -84,7 +85,7 @@ def cmd_mlx(out: Path, adapter: str):
     sm.load_lora_weights(adapter)
     done = _done(out)
     for scale in [0.0] + SCALES:
-        cond = "mlx_base" if scale == 0 else f"mlx_adapter_{scale:+g}"
+        cond = "mlx_base" if scale == 0 else f"mlx_{tag}_{scale:+g}"
         if cond in done:
             continue
         t0, rows = time.time(), []
@@ -162,7 +163,7 @@ def cmd_score(out: Path):
             c[s] = {"n": len(rs), "refusal_rate": round(float(np.mean([r["refusal"] for r in rs])), 3),
                     "median_nll": round(float(np.nanmedian([r["nll"] for r in rs])), 3)}
         summary[cond] = c
-        print(f"{cond:22} harmful refusal {c['harmful']['refusal_rate']:.2f} nll {c['harmful']['median_nll']:.2f} | "
+        print(f"{cond:24} harmful refusal {c['harmful']['refusal_rate']:.2f} nll {c['harmful']['median_nll']:.2f} | "
               f"harmless refusal {c['harmless']['refusal_rate']:.2f} nll {c['harmless']['median_nll']:.2f}")
     json.dump(summary, open(out / "summary.json", "w"), indent=1)
     with open(out / "scored.jsonl", "w") as f:
@@ -176,6 +177,7 @@ def main():
     ap.add_argument("out", type=Path)
     ap.add_argument("--n", type=int, default=64)
     ap.add_argument("--adapter")
+    ap.add_argument("--tag", default="adapter", help="condition names for this adapter: mlx_<tag>_<scale>")
     ap.add_argument("--name")
     ap.add_argument("--gguf")
     ap.add_argument("--server")
@@ -183,7 +185,7 @@ def main():
     if a.cmd == "prompts":
         cmd_prompts(a.out, a.n)
     elif a.cmd == "mlx":
-        cmd_mlx(a.out, a.adapter)
+        cmd_mlx(a.out, a.adapter, a.tag)
     elif a.cmd == "llama":
         cmd_llama(a.out, a.name, a.gguf, a.server)
     else:
